@@ -1,6 +1,6 @@
 # Design and landing page
 
-Saqina's own look and the public landing page.
+Saqina's own look, the public landing page, and the admin-only design theme reference.
 
 ## 1. Saqina's own look
 
@@ -39,3 +39,32 @@ The motion classes live in `globals.css` (`intro`, `scene`, `orbit`, `fill-bar`,
 stop under `prefers-reduced-motion`. The two assets are from the first landing and are neutral enough
 for the billing story; swap them in `src/content/site/assets.ts`. Copy follows the antislop copywriting rules: plain statements of what the
 product does, no numbers or customers that are not real.
+
+## 3. Design themes (21), admin only
+
+Source: `src/content/ui-themes.ts`. A theme is plain data (colours, radius, border width, shadow, font
+family); the preview turns it into CSS variables, so there is no second style system.
+
+A **tier** says how freely a theme suits everyday work:
+
+- **recommended**: safe for everyday work screens.
+- **available**: calm and readable.
+- **concept**: expressive, and needs extra care for accessibility.
+
+| Category | Theme (tier, scheme) |
+|---|---|
+| SaaS | `software` (recommended, light), `modern-dark` (recommended, dark), `financial` (recommended, dark), `professional` (recommended, light) |
+| Minimal | `swiss-minimalist` (recommended, light), `monochrome` (available, light), `bauhaus` (available, light), `industrial` (available, dark), `art-deco` (concept, dark) |
+| Media | `luxury` (available, light), `newsprint` (available, light), `claymorphism` (concept, light), `kinetic` (concept, dark) |
+| Organic | `botanical` (available, light), `organic` (available, light) |
+| Creative | `cyberpunk`, `terminal`, `neo-brutalism`, `playful-geometric`, `sketch`, `retro` (all concept; `cyberpunk` and `terminal` dark, the rest light) |
+
+**Where they are.** One page, **Settings > Design themes** (`/dashboard/settings/themes`), for platform
+owners only: anyone else gets a not-found page and the link is not shown. The page lists the 21 themes by
+category with a preview and a dashboard preview each (`src/components/themes/`), and the three tier labels.
+Names and short descriptions are in `src/content/ui-themes-copy.ts`, in English and Indonesian.
+
+The themes are no longer public (`/themes` is gone), and they are not chosen per project: the interview
+that recommended one, and the landing page concepts, were removed in v1 ([ADR 0030](adr/0030-v1-billing-focus.md)).
+Every theme passes a WCAG 2.1 AA contrast test for its text, buttons, status colours and chart colours
+(`tests/themes/contrast.test.ts`).
