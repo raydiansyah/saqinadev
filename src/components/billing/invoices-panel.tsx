@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import {
   createInvoiceAction,
   remindInvoiceAction,
+  setInvoiceRemindersAction,
   transitionInvoiceAction,
 } from "@/app/[locale]/(app)/project/[slug]/billing/actions";
 import { ConfirmDialog } from "@/components/app/confirm-dialog";
@@ -28,6 +29,10 @@ export interface InvoiceView {
   dueDate: string | null;
   total: number;
   balance: number;
+  /** Automatic reminders for this invoice. */
+  remindersEnabled: boolean;
+  /** `wa.me` link with the reminder written, or null without a usable client number. */
+  whatsappUrl: string | null;
 }
 
 const OPEN: EffectiveInvoiceStatus[] = ["issued", "sent", "partially_paid", "overdue"];
@@ -39,12 +44,15 @@ export function InvoicesPanel({
   invoices,
   terms,
   canWrite,
+  hasWhatsapp,
 }: {
   slug: string;
   currency: Currency;
   invoices: InvoiceView[];
   terms: TermView[];
   canWrite: boolean;
+  /** The client has a phone number WhatsApp can use. */
+  hasWhatsapp: boolean;
 }) {
   const t = useTranslations("billing.invoices");
   const tt = useTranslations("billing.terms");
@@ -54,6 +62,7 @@ export function InvoicesPanel({
   const errorText = useBillingErrorText(error);
   const [cancelling, setCancelling] = useState<InvoiceView | null>(null);
   const [paying, setPaying] = useState<PayTarget | null>(null);
+  const [notice, setNotice] = useState<"email" | "switch" | null>(null);
   const money = (minor: number) => formatMoney(minor, currency, locale);
   const ready = terms.filter((x) => x.invoiceId === null);
   const name = (i: InvoiceView) => i.number ?? t("draft");
@@ -102,7 +111,7 @@ export function InvoicesPanel({
         <p className="mt-5 text-sm text-muted-foreground">{t("empty")}</p>
       ) : (
         <div className="relative mt-5 overflow-x-auto">
-          <table className="w-full min-w-[44rem] text-sm">
+          <table className="w-full min-w-[56rem] text-sm">
             <thead className="text-left text-xs text-muted-foreground">
               <tr>
                 <th scope="col" className="py-2 pr-3 font-medium">
@@ -122,6 +131,9 @@ export function InvoicesPanel({
                 </th>
                 <th scope="col" className="py-2 pr-3 text-right font-medium">
                   {t("balance")}
+                </th>
+                <th scope="col" className="py-2 pr-3 font-medium">
+                  {t("reminder")}
                 </th>
                 <th scope="col" className="py-2 text-right font-medium">
                   {t("actions")}
@@ -144,6 +156,75 @@ export function InvoicesPanel({
                     {inv.status === "cancelled" || inv.status === "draft"
                       ? "-"
                       : money(inv.balance)}
+                  </td>
+                  <td className="py-2 pr-3">
+                    {OPEN.includes(inv.status) ? (
+                      <div className="flex flex-wrap items-center gap-1">
+                        {canWrite ? (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            aria-pressed={inv.remindersEnabled}
+                            title={
+                              inv.remindersEnabled
+                                ? t("remindersDisableFor", { invoice: name(inv) })
+                                : t("remindersEnableFor", { invoice: name(inv) })
+                            }
+                            disabled={pending}
+                            onClick={() => {
+                              setNotice(null);
+                              run(
+                                () =>
+                                  setInvoiceRemindersAction(slug, inv.id, !inv.remindersEnabled),
+                                () => setNotice("switch"),
+                              );
+                            }}
+                          >
+                            {inv.remindersEnabled ? t("remindersOn") : t("remindersEnable")}
+                          </Button>
+                        ) : (
+                          <span className="text-xs text-muted-foreground">
+                            {inv.remindersEnabled ? t("remindersOn") : t("remindersOff")}
+                          </span>
+                        )}
+                        {canWrite ? (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            disabled={pending}
+                            onClick={() => {
+                              setNotice(null);
+                              run(
+                                () => remindInvoiceAction(slug, inv.id),
+                                () => setNotice("email"),
+                              );
+                            }}
+                          >
+                            {t("remind")}
+                          </Button>
+                        ) : null}
+                        {canWrite && inv.whatsappUrl ? (
+                          <a
+                            href={inv.whatsappUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title={t("whatsappFor", { invoice: name(inv) })}
+                            className={buttonVariants({ size: "sm", variant: "ghost" })}
+                          >
+                            {t("whatsapp")}
+                          </a>
+                        ) : canWrite ? (
+                          <span
+                            className="text-xs text-subtle-foreground"
+                            title={hasWhatsapp ? undefined : t("whatsappNoPhoneHint")}
+                          >
+                            {t("whatsappNoPhone")}
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : (
+                      <span className="text-muted-foreground">-</span>
+                    )}
                   </td>
                   <td className="py-2">
                     <div className="flex flex-wrap justify-end gap-1">
@@ -177,16 +258,6 @@ export function InvoicesPanel({
                           {t("recordPayment")}
                         </Button>
                       ) : null}
-                      {canWrite && OPEN.includes(inv.status) ? (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          disabled={pending}
-                          onClick={() => run(() => remindInvoiceAction(slug, inv.id))}
-                        >
-                          {t("remind")}
-                        </Button>
-                      ) : null}
                       <Link
                         href={`/project/${slug}/billing/invoices/${inv.id}`}
                         className={buttonVariants({ size: "sm", variant: "ghost" })}
@@ -214,6 +285,11 @@ export function InvoicesPanel({
         </div>
       )}
       {!cancelling ? <BillingError error={error} /> : null}
+      {notice && !error ? (
+        <p role="status" className="mt-3 text-sm text-success">
+          {notice === "email" ? t("reminded") : t("remindersSaved")}
+        </p>
+      ) : null}
 
       {canWrite ? <CustomInvoiceForm slug={slug} currency={currency} /> : null}
 

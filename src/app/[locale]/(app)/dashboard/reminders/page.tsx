@@ -11,7 +11,7 @@ import { requireActorPage } from "@/lib/auth/server";
 import { REMINDER_KINDS, type ReminderAudience, type ReminderKind } from "@/lib/domain/business";
 import { canOrg } from "@/lib/organizations/service";
 import { orgRules, recentReminderLog } from "@/lib/reminders/service";
-import { runRemindersAction, setReminderRuleAction, setReminderWhatsappAction } from "./actions";
+import { runRemindersAction, setReminderRuleAction } from "./actions";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("reminders");
@@ -94,17 +94,6 @@ export default async function RemindersPage() {
                             disabled={!canWrite}
                             toggle={setReminderRuleAction}
                           />
-                          {rule.audience !== "team" ? (
-                            <ReminderRuleToggle
-                              id={rule.id}
-                              enabled={rule.whatsapp}
-                              label={t("rules.whatsappLabel", { rule: text })}
-                              disabled={!canWrite || !rule.enabled}
-                              toggle={setReminderWhatsappAction}
-                              onText={t("rules.whatsappOn")}
-                              offText={t("rules.whatsappOff")}
-                            />
-                          ) : null}
                         </div>
                       </li>
                     );

@@ -22,6 +22,8 @@ invoices, the receipts for the payments received, the contracts both sides sign,
 chase what is unpaid or unsigned. The client follows all of it in a portal that can carry the agency's own
 name. Built by Abati Technology, live at saqina.dev, in English and Indonesian.
 
+The first and main user is Saqinadev itself, which issues every document to its own clients: its organization leaves white label closed, so invoices, receipts and contracts carry the Saqinadev logo. Other agencies can open white label and use their own brand.
+
 Saqina does not write code, host projects or run AI assistants. Those parts were removed in v1 (section 9).
 
 ## 3. Users
@@ -51,7 +53,7 @@ Goals:
 Non-goals for v1: accounting beyond invoices, payments and receipts; payment gateways (payments are
 recorded by hand); e-signature with a legal certificate authority; a custom domain for the portal; code
 generation, AI assistants and agents; project planning (requirements, tasks, PRD); a WhatsApp provider
-(the channel exists, see R6).
+(a team member opens a `wa.me` link instead, see R6).
 
 ## 5. Requirements
 
@@ -72,6 +74,7 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 | I2 | Custom invoices with free lines; a draft is internal until issued | Built |
 | I3 | Issuing assigns `INV-YEAR-NNN` per organization and year, atomically, once; a number is never reused | Built |
 | I4 | Payments are recorded by a person; overpaying is refused; a mistaken payment is voided with a reason and stays visible | Built |
+| I8 | The client pays by transfer outside Saqina and sees invoices and receipts only; the team confirms the payment by recording it (that is the confirmation), which issues the receipt ([ADR 0031](adr/0031-manual-whatsapp-payments-and-white-label-template.md)) | Built |
 | I5 | Totals, balance and status (issued, sent, partially paid, paid, overdue, cancelled) are computed from invoices and payments | Built |
 | I6 | The currency of a project locks once an invoice exists | Built |
 | I7 | Invoice as a PDF file (team and client), also attached to the mail that announces it, with the issuer's legal name, tax number and address | Built |
@@ -82,7 +85,8 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 |---|---|---|
 | K1 | Recording a payment issues its receipt in the same transaction, numbered `KWT-YEAR-NNN` per organization and year; one receipt per payment | Built |
 | K2 | The receipt copies amount, date, method and reference from the payment, writes the amount in words (Indonesian or English), and names client, invoice and issuer | Built |
-| K3 | Voiding a payment voids its receipt; the number stays used. A payment recorded before v1 gets its receipt on request | Built |
+| K3 | Voiding a payment voids its receipt; the number stays used | Built |
+| K6 | One button creates every missing receipt at once, for a project or for the whole organization: oldest payment first so the numbers follow the money, none for a voided payment, harmless to press twice | Built |
 | K4 | The client is notified and reads the receipt on the portal; a voided receipt is hidden from the client | Built |
 | K5 | Receipt as a printable page and as a PDF file attached to the notification mail | Built |
 
@@ -108,7 +112,8 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 | R3 | Audience per rule: the team, the client or both; clients only receive them while the portal is open for the project | Built |
 | R4 | Channels: in-app and email, with the invoice or receipt PDF attached to the mail that announces it | Built |
 | R5 | The team can run the job for its own organization and send a manual reminder for an open invoice or an unsigned agreement (a button on each), once per day | Built |
-| R6 | WhatsApp: a rule can also send its client reminder to the client's phone number. The channel is an interface with a console sender; no provider is connected, so in production the delivery is recorded as skipped | Partial: provider open |
+| R6 | WhatsApp is manual, with no provider: on an open invoice the team presses a WhatsApp button that opens `wa.me` to the client's phone number with the reminder written (client, invoice, amount, due date, portal link, in the project's language). The person presses send; nothing is sent or stored by Saqina. Without a usable number the button says so | Built |
+| R7 | Each invoice has its own buttons: turn automatic reminders on or off (on by default, audited), send a reminder by email now, and WhatsApp. The rules (when, who) stay the organization's | Built |
 
 ### 5.6 Client portal
 
@@ -133,6 +138,7 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 | W7 | The team area is never branded | Built |
 | W8 | A custom domain for the portal | Planned (outside v1) |
 | W9 | An abuse and security contact visible in the branded portal | Planned |
+| W10 | White label is opened by hand by the platform owner. Saqina writes the agreement template for it from the customer's own record (legal name, tax number, address, owner contact, brand name, the plan or agreement and its end date), with a visible [PLACEHOLDER] for anything missing, in English or Indonesian, to copy or download. Generating it opens nothing | Built |
 
 ### 5.8 Platform and operations
 
@@ -145,6 +151,7 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 | O5 | Health endpoint, two cron jobs (reminders, housekeeping), post-deploy smoke test | Built |
 | O6 | End-to-end journey test at 320, 768 and 1280 px | Planned |
 | O7 | Account export and deletion | Built |
+| O8 | Design themes: the 21 themes (SaaS, minimal, media, organic, creative; three tiers) with a live preview and a dashboard preview each, on one page under Settings. Platform owners only: a client or a team member gets a not-found page, and nothing about themes is public or picked per project | Built |
 
 ### 5.9 Hosting
 
@@ -179,17 +186,17 @@ planned on top of the execution engine and is dropped with it in v1 (section 9).
 
 ## 8. Open questions
 
-- Which plans include white label, and at what price.
-- Which WhatsApp provider to connect (Meta's Cloud API needs approved message templates and a verified business number; a local gateway is quicker but unofficial).
-- Whether clients pay inside the portal or only see invoices (today: they see and track).
-- Whether to back-fill receipts for payments recorded before v1 in one step, instead of on request.
+- White label has no plan or price in the product: the platform owner decides by hand, per customer (W1, W10).
+- Whether a custom domain, a payment gateway or a WhatsApp provider is ever worth adding (each is a non-goal for v1).
 - The Instabox VPS size and region, and the Neon project's region, before the move (H1).
+
+Decided on 2026-11-15 ([ADR 0031](adr/0031-manual-whatsapp-payments-and-white-label-template.md)): WhatsApp is a manual `wa.me` link and has no provider (R6); clients pay outside Saqina and the team confirms by hand (I8); receipts for earlier payments are created in one step (K6); the white-label template is generated from customer data and the grant stays manual (W10).
 
 ## 9. Removed in v1
 
 The AI assistant, project brain and memory, MCP server, the Studio, agents and executions, the agent harness and runners, local CLI
 providers, imports from GitHub, the requirements, PRD, plan and task tools, the interview, the services
-catalogue and the UI theme catalogue. Client requests, messages, approvals and change requests were also
+catalogue. The 21-theme catalogue stays, but only as an admin reference (O8). Client requests, messages, approvals and change requests were also
 removed; meetings and maintenance plans stay. The code is gone from the main branch and stays in git history. Migration `0045` drops their tables; their data is not kept ([ADR 0030](adr/0030-v1-billing-focus.md)).
 
 ## 10. Where this is built

@@ -136,7 +136,11 @@
       "amount": "Jumlah",
       "method": "Metode",
       "reference": "Referensi",
-      "status": "Status"
+      "status": "Status",
+      "missingBody": "Pembayaran yang dicatat sebelum kwitansi ada mendapat satu kwitansi masing-masing, bernomor sesuai urutan pembayaran. Pembayaran yang dibatalkan tidak mendapat kwitansi.",
+      "missingAction": "Buat semua kwitansi yang belum ada ({count})",
+      "missingNone": "Setiap pembayaran sudah punya kwitansi.",
+      "missingDone": "{count} kwitansi dibuat."
     },
     "invoiceStatuses": {
       "draft": "Draf",

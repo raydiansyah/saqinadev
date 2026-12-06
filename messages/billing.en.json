@@ -66,7 +66,20 @@
       "cancelConfirm": "Cancel invoice",
       "recordPayment": "Record payment",
       "view": "View",
-      "remind": "Remind client"
+      "remind": "Send reminder (email)",
+      "reminded": "Reminder emailed to the client.",
+      "reminder": "Reminder",
+      "remindersOn": "Automatic reminders on",
+      "remindersOff": "Automatic reminders off",
+      "remindersEnable": "Turn on reminders",
+      "remindersDisable": "Turn off reminders",
+      "remindersEnableFor": "Turn on automatic reminders for {invoice}",
+      "remindersDisableFor": "Turn off automatic reminders for {invoice}",
+      "remindersSaved": "Reminder setting saved.",
+      "whatsapp": "WhatsApp",
+      "whatsappFor": "Remind {invoice} on WhatsApp (opens WhatsApp with the message ready)",
+      "whatsappNoPhone": "No WhatsApp number",
+      "whatsappNoPhoneHint": "Add the client's phone number to send a WhatsApp reminder."
     },
     "statuses": {
       "draft": "Draft",
@@ -137,7 +150,11 @@
       "reasonPlaceholder": "Entered twice by mistake",
       "voidConfirm": "Void payment",
       "receipt": "Receipt",
-      "issueReceipt": "Issue receipt"
+      "issueReceipt": "Issue receipt",
+      "issueMissing": "Create all missing receipts ({count})",
+      "issueMissingBody": "Payments recorded before receipts existed get one receipt each, numbered in the order the payments were made.",
+      "issuedMissing": "{count, plural, one {# receipt created.} other {# receipts created.}}",
+      "noneMissing": "Every payment has its receipt."
     },
     "errors": {
       "termsMismatch": "The terms must add up to the project value.",

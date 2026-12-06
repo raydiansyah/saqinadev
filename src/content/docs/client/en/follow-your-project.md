@@ -63,7 +63,7 @@ The proposal, agreement, handover and maintenance agreement are signed by both s
 
 ## Reminders
 
-When an invoice is almost due or overdue, or an agreement waits for your signature, you get a notification and an email. The team can also reach you by WhatsApp if it has your phone number. The bell icon lists everything new.
+When an invoice is almost due or overdue, or an agreement waits for your signature, you get a notification and an email. The team can also message you on WhatsApp from its own phone if it has your number. The bell icon lists everything new.
 
 ## If something does not show
 

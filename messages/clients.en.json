@@ -136,7 +136,11 @@
       "amount": "Amount",
       "method": "Method",
       "reference": "Reference",
-      "status": "Status"
+      "status": "Status",
+      "missingBody": "Payments recorded before receipts existed get one receipt each, numbered in the order the payments were made. Voided payments get none.",
+      "missingAction": "Create all missing receipts ({count})",
+      "missingNone": "Every payment has its receipt.",
+      "missingDone": "{count, plural, one {# receipt created.} other {# receipts created.}}"
     },
     "invoiceStatuses": {
       "draft": "Draft",

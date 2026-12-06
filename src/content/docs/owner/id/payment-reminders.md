@@ -22,10 +22,21 @@ Setiap aturan dikirim ke tim, klien, atau keduanya. Klien hanya menerima penging
 
 ## Ke mana pengingat sampai
 
-Setiap pengingat muncul di notifikasi. Pengingat juga dikirim lewat email jika penyedia email sudah diatur. Aturan yang ditujukan ke klien bisa juga mengirim pesan WhatsApp ke nomor telepon klien: aktifkan **WhatsApp** di sebelahnya. Nomor diambil dari data klien dan dibaca dalam bentuk `0812...`, `+62 812...`, dan `62812...`. Klien tanpa nomor yang bisa dipakai dilewati, dan pelewatan itu dicatat.
-
-WhatsApp belum punya penyedia yang terhubung, jadi untuk sekarang aturan yang memintanya dicatat sebagai dilewati di produksi.
+Setiap pengingat muncul di notifikasi. Pengingat juga dikirim lewat email jika penyedia email sudah diatur. WhatsApp tidak dikirim oleh Saqina. Lihat "Ingatkan satu klien sekarang" di bawah untuk tautan WhatsApp.
 
 ## Jalankan sekarang
 
 Tekan **Jalankan sekarang** untuk menjalankan tugas yang sama bagi organisasi Anda saat itu juga. Hasilnya menyebut berapa pengingat terkirim dan berapa yang sudah pernah dikirim.
+
+
+## Ingatkan satu klien sekarang
+
+Di halaman penagihan, invoice yang masih terbuka punya tombol **Ingatkan klien**. Perjanjian yang sudah disetujui, dibagikan, dan menunggu tanda tangan klien punya tombol **Ingatkan klien untuk menandatangani** di bawah langkah tanda tangan. Masing-masing langsung mengirim satu pengingat ke pengguna portal klien dan menampilkan "Pengingat terkirim ke klien." Menekannya lagi pada hari yang sama untuk item yang sama ditolak dengan pesan, jadi klien tidak diganggu dua kali sehari.
+
+## Pengingat pada invoice
+
+Setiap invoice yang masih terbuka di **Penagihan** punya kolom **Pengingat** dengan tiga kontrol:
+
+- **Aktifkan pengingat** atau **Pengingat aktif**: menyalakan atau mematikan aturan harian untuk invoice itu saja. Invoice baru mulai dengan pengingat aktif. Matikan untuk invoice yang boleh dibayar terlambat oleh klien.
+- **Kirim pengingat (email)**: mengirim pengingat lewat email sekarang, seperti dijelaskan di atas.
+- **WhatsApp**: membuka WhatsApp dengan pesan yang sudah tertulis, lewat tautan `wa.me`. Anda menekan kirim sendiri, jadi tidak ada yang keluar dari Saqina dan tidak ada yang disimpan. Nomor diambil dari data klien dan dibaca dalam bentuk `0812...`, `+62 812...`, dan `62812...`. Tanpa nomor yang bisa dipakai, invoice menampilkan "Tidak ada nomor WhatsApp".

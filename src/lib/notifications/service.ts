@@ -15,9 +15,7 @@ import {
 } from "@/lib/db/schema";
 import { notificationEmailMessage, toLocale } from "@/lib/email/templates";
 import { log } from "@/lib/log";
-import { normalizePhone } from "@/lib/phone";
 import { loadBrand } from "@/lib/white-label/brand";
-import { getWhatsappSender, whatsappText } from "./channels/whatsapp";
 
 /**
  * Notification foundation. Every event writes in-app rows inside the caller's transaction
@@ -35,15 +33,11 @@ export interface NotifyInput {
   dedupKey: string;
   /** Also send by email when an email provider is configured. */
   email?: boolean;
-  /** Also send by WhatsApp to the client's phone number. */
-  whatsapp?: boolean;
 }
 
 export interface Pending {
   ids: string[];
   email: boolean;
-  /** Also send to the client's phone by WhatsApp (reminders only). */
-  whatsapp?: boolean;
 }
 
 export async function notifyTx(executor: Executor, input: NotifyInput): Promise<Pending> {
@@ -63,11 +57,7 @@ export async function notifyTx(executor: Executor, input: NotifyInput): Promise<
     )
     .onConflictDoNothing()
     .returning({ id: notifications.id });
-  return {
-    ids: rows.map((r) => r.id),
-    email: input.email ?? false,
-    whatsapp: input.whatsapp ?? false,
-  };
+  return { ids: rows.map((r) => r.id), email: input.email ?? false };
 }
 
 /** Branded HTML (with a plain-text twin) in the recipient's own language. */
@@ -99,7 +89,6 @@ async function attachmentFor(type: string, href: string | null, locale: Locale) 
 export async function deliver(pending: Pending | Pending[]): Promise<void> {
   const list = Array.isArray(pending) ? pending : [pending];
   await deliverEmail(list.filter((p) => p.email).flatMap((p) => p.ids));
-  await deliverWhatsapp(list.filter((p) => p.whatsapp).flatMap((p) => p.ids));
 }
 
 type Delivery = typeof notificationDeliveries.$inferInsert;
@@ -163,58 +152,6 @@ async function deliverEmail(ids: string[]): Promise<void> {
         error: String(error).slice(0, 300),
       });
     }
-  }
-  if (records.length > 0) await db.insert(notificationDeliveries).values(records);
-}
-
-/**
- * WhatsApp goes to the client's own phone number, once per reminder however many portal users the
- * client has. A client without a usable number is skipped and the skip is recorded.
- */
-async function deliverWhatsapp(ids: string[]): Promise<void> {
-  if (ids.length === 0) return;
-  const rows = await db
-    .select({
-      n: notifications,
-      locale: users.locale,
-      phone: clients.phone,
-      organizationId: projects.organizationId,
-    })
-    .from(notifications)
-    .innerJoin(users, eq(users.id, notifications.userId))
-    .innerJoin(projects, eq(projects.id, notifications.projectId))
-    .innerJoin(clients, eq(clients.id, projects.clientId))
-    .where(inArray(notifications.id, ids));
-  const sender = getWhatsappSender();
-  const brandFor = brandLookup();
-  const outcome = new Map<string, Pick<Delivery, "status" | "error">>();
-  const records: Delivery[] = [];
-  for (const { n, locale, phone, organizationId } of rows) {
-    const group = `${n.projectId}:${n.dedupKey}`;
-    if (!outcome.has(group)) {
-      const to = normalizePhone(phone);
-      if (!to) outcome.set(group, { status: "skipped", error: "no_phone" });
-      else {
-        try {
-          const brand = await brandFor(n.projectId, n.href);
-          void organizationId;
-          const lang = toLocale(locale);
-          const status = await sender.send({
-            to,
-            text: whatsappText(n.type, n.params, n.href, lang, brand?.name ?? "Saqina Dev"),
-          });
-          outcome.set(group, { status });
-        } catch (error) {
-          log.warn("notification.whatsapp_failed", { id: n.id });
-          outcome.set(group, { status: "failed", error: String(error).slice(0, 300) });
-        }
-      }
-    }
-    records.push({
-      notificationId: n.id,
-      channel: "whatsapp",
-      ...(outcome.get(group) as object),
-    } as Delivery);
   }
   if (records.length > 0) await db.insert(notificationDeliveries).values(records);
 }

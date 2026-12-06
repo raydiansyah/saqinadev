@@ -87,7 +87,7 @@ pnpm dev
 - [Product requirements (PRD)](docs/PRD.md): users, goals, requirements with status
 - [Engineering standards](docs/standards/README.md): architecture, security, testing, delivery, observability, compliance, governance
 - [Installation guide](docs/installation.md): local setup and deploy
-- [Design and landing page](docs/design-and-landing.md): Saqina's own look
+- [Design and landing page](docs/design-and-landing.md): Saqina's own look, the landing page and the admin design themes
 - [Runbook](docs/runbook.md): deploy, scheduled jobs, WhatsApp, white label, dropping removed tables, roll back, incidents
 - [Architecture decisions](docs/adr/)
 - User guides, signed-in only and written per reader: the team at `/dashboard/docs`, clients at `/portal/docs`.

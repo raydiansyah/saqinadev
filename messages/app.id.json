@@ -272,7 +272,30 @@
             "dimensions": "Sisi logo harus 32 sampai 1600 px."
           }
         }
+      },
+      "template": {
+        "title": "Template perjanjian",
+        "body": "Menulis perjanjian white label dari data satu pelanggan: nama hukum, NPWP, alamat, kontak pemilik, nama merek, dan paket atau perjanjian yang membukanya. Apakah white label dibuka tetap keputusan Anda; ini tidak membuka apa pun.",
+        "organization": "Pelanggan",
+        "language": "Bahasa",
+        "generate": "Buat template",
+        "placeholders": "Data yang tidak ada di catatan pelanggan dibiarkan sebagai [PLACEHOLDER]. Lengkapi, lalu minta pengacara perusahaan meninjaunya.",
+        "text": "Teks perjanjian",
+        "copy": "Salin",
+        "copied": "Tersalin",
+        "download": "Unduh .md"
       }
+    },
+    "designThemes": {
+      "title": "Tema desain",
+      "intro": "21 tema desain yang dikenal Saqina, masing-masing digambar dengan warna, tipografi, dan bentuknya sendiri. Rujukan untuk admin platform: client tidak melihat atau memilihnya.",
+      "tiersTitle": "Cara tema diberi label",
+      "categoriesNav": "Kategori tema",
+      "bestFor": "Cocok untuk: {value}",
+      "dashboardPreview": "Pratinjau dashboard",
+      "linkTitle": "Tema desain",
+      "linkBody": "21 tema desain beserta pratinjaunya. Hanya owner platform yang melihat ini.",
+      "openPage": "Buka tema desain"
     }
   }
 }

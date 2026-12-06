@@ -105,17 +105,14 @@
       "once": "The same reminder is never sent twice for the same item.",
       "portal": "Clients only receive reminders when their portal is enabled for the project.",
       "email": "Reminders also go out by email when an email provider is configured. Otherwise they appear in notifications only.",
-      "whatsapp": "A rule can also send its client reminder to the client's phone number by WhatsApp. A client without a valid number is skipped."
+      "whatsapp": "WhatsApp is manual: on an invoice, the WhatsApp button opens a message to the client's number, ready to send. Nothing is sent by itself."
     },
     "rules": {
       "title": "Rules",
       "enabled": "On",
       "disabled": "Off",
       "toggleLabel": "Send reminder: {rule}",
-      "readOnly": "You can view these rules. Ask an owner or admin to change them.",
-      "whatsappLabel": "Also send by WhatsApp: {rule}",
-      "whatsappOn": "WhatsApp on",
-      "whatsappOff": "WhatsApp off"
+      "readOnly": "You can view these rules. Ask an owner or admin to change them."
     },
     "kinds": {
       "invoice_due": "Invoice due",

@@ -44,6 +44,7 @@ export function SigningPanel({
   const { pending, error, run } = useRun();
   const [asking, setAsking] = useState(false);
   const [note, setNote] = useState("");
+  const [reminded, setReminded] = useState(false);
   if (!view.signable) return null;
 
   const issued = view.status === "signed" && view.reference !== null;
@@ -150,7 +151,13 @@ export function SigningPanel({
           <Button
             variant="outline"
             disabled={pending}
-            onClick={() => run(() => remindSignatureAction(projectSlug, docSlug))}
+            onClick={() => {
+              setReminded(false);
+              run(
+                () => remindSignatureAction(projectSlug, docSlug),
+                () => setReminded(true),
+              );
+            }}
           >
             {t("remind")}
           </Button>
@@ -160,6 +167,11 @@ export function SigningPanel({
         <p className="mt-3 text-xs text-muted-foreground">{t("approveFirst")}</p>
       ) : null}
       <p className="mt-3 text-xs text-subtle-foreground">{t("editNote")}</p>
+      {reminded && !error ? (
+        <p role="status" className="mt-3 text-sm text-success">
+          {t("reminded")}
+        </p>
+      ) : null}
       <EngagementError error={error} />
 
       <Dialog open={asking} onClose={() => setAsking(false)} title={t("changesTitle")}>

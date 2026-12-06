@@ -105,17 +105,14 @@
       "once": "Pengingat yang sama tidak pernah dikirim dua kali untuk item yang sama.",
       "portal": "Klien hanya menerima pengingat jika portal mereka aktif untuk project tersebut.",
       "email": "Pengingat juga dikirim lewat email jika penyedia email sudah dikonfigurasi. Jika belum, pengingat hanya muncul di notifikasi.",
-      "whatsapp": "Aturan bisa juga mengirim pengingat ke nomor telepon klien lewat WhatsApp. Klien tanpa nomor yang valid dilewati."
+      "whatsapp": "WhatsApp dilakukan manual: di invoice, tombol WhatsApp membuka pesan ke nomor klien yang siap dikirim. Tidak ada yang terkirim otomatis."
     },
     "rules": {
       "title": "Aturan",
       "enabled": "Aktif",
       "disabled": "Nonaktif",
       "toggleLabel": "Kirim pengingat: {rule}",
-      "readOnly": "Anda bisa melihat aturan ini. Minta owner atau admin untuk mengubahnya.",
-      "whatsappLabel": "Kirim juga lewat WhatsApp: {rule}",
-      "whatsappOn": "WhatsApp aktif",
-      "whatsappOff": "WhatsApp mati"
+      "readOnly": "Anda bisa melihat aturan ini. Minta owner atau admin untuk mengubahnya."
     },
     "kinds": {
       "invoice_due": "Invoice jatuh tempo",

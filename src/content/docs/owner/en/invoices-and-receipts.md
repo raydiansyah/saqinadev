@@ -30,7 +30,9 @@ Recording a payment issues its receipt in the same step, numbered like `KWT-2026
 
 Use **Print or save as PDF** or **Download PDF** on the receipt or invoice page.
 
-A payment recorded before receipts existed shows **Issue receipt** in the history. Press it once to create the receipt.
+A payment recorded before receipts existed shows **Issue receipt** in the history. Press it once to create the receipt, or press **Create all missing receipts** above the history to create every missing one in a single step. The same button on **Payments** in the dashboard covers all projects of your organization. A payment that already has a receipt is skipped.
+
+Clients pay you directly (a bank transfer, for example). Saqina does not collect money: when the money arrives, you confirm it by hand with **Record payment**.
 
 ## Correct a mistake
 

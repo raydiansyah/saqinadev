@@ -69,6 +69,8 @@ export const invoices = pgTable(
     total: money("total"),
     amountPaid: money("amount_paid"),
     notes: text("notes").notNull().default(""),
+    /** Automatic reminders for this invoice. The team can switch them off per invoice. */
+    remindersEnabled: boolean("reminders_enabled").notNull().default(true),
     sentAt: timestamp("sent_at", { withTimezone: true }),
     cancelledAt: timestamp("cancelled_at", { withTimezone: true }),
     createdBy: userRef("created_by"),

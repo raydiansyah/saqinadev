@@ -16,7 +16,6 @@ import { signAsTeam } from "@/lib/documents/signing";
 import { AppError } from "@/lib/errors";
 import { authorizePdf } from "@/lib/pdf/access";
 import { buildDocumentPdf, buildInvoicePdf, buildReceiptPdf } from "@/lib/pdf/build";
-import { orgRules, runReminders, setRuleWhatsapp } from "@/lib/reminders/service";
 import { saveBrand, saveLogo } from "@/lib/white-label/brand";
 import { grantWhiteLabel } from "@/lib/white-label/service";
 import { createUser, resetDatabase } from "../helpers/db";
@@ -237,60 +236,5 @@ describe("mail to the client", () => {
     spy.mockRestore();
     expect(sent).toHaveLength(1);
     expect(sent[0].attachments).toBeUndefined();
-  });
-});
-
-describe("reminders by WhatsApp", () => {
-  async function overdueInvoice() {
-    const today = todayIso();
-    await setPaymentSchedule(owner, slug, {
-      value: 10_000_000,
-      terms: [{ label: "DP", percentBp: 10_000, dueDate: addDays(today, -10) }],
-    });
-    const [term] = await listTerms(projectId);
-    const { id } = await createInvoice(owner, slug, { termId: term.id });
-    await transitionInvoice(owner, slug, id, "issue");
-    return id;
-  }
-
-  const whatsappRows = () =>
-    db.select().from(notificationDeliveries).where(eq(notificationDeliveries.channel, "whatsapp"));
-
-  it("sends nothing unless the rule asks for it, then once per reminder to the client's phone", async () => {
-    await overdueInvoice();
-    await runReminders();
-    expect(await whatsappRows()).toHaveLength(0);
-
-    await db.delete(notificationDeliveries);
-    const rules = await orgRules(orgId);
-    for (const rule of rules.filter((r) => r.kind === "invoice_overdue"))
-      await setRuleWhatsapp(owner, { id: rule.id, whatsapp: true });
-    const info = vi.spyOn(console, "info").mockImplementation(() => {});
-    // The earlier run already claimed the day's slot, so clear the log to send again.
-    await db.execute(sql`delete from reminder_log`);
-    await runReminders();
-    const rows = await whatsappRows();
-    expect(rows.map((r) => r.status)).toEqual(["sent"]);
-    const printed = info.mock.calls.flat().join(" ");
-    expect(printed).toContain("[whatsapp]");
-    expect(printed).not.toContain("3456");
-    info.mockRestore();
-  });
-
-  it("skips and records a client without a usable number", async () => {
-    await db.update(clients).set({ phone: "call me maybe" }).where(eq(clients.id, clientId));
-    await overdueInvoice();
-    for (const rule of (await orgRules(orgId)).filter((r) => r.kind === "invoice_overdue"))
-      await setRuleWhatsapp(owner, { id: rule.id, whatsapp: true });
-    await runReminders();
-    const rows = await whatsappRows();
-    expect(rows).toHaveLength(1);
-    expect(rows[0]).toMatchObject({ status: "skipped", error: "no_phone" });
-  });
-
-  it("changes a rule only for someone who can write billing, and only in their organization", async () => {
-    const [rule] = await orgRules(orgId);
-    expect(await code(setRuleWhatsapp(stranger, { id: rule.id, whatsapp: true }))).not.toBe("OK");
-    expect((await orgRules(orgId)).find((r) => r.id === rule.id)?.whatsapp).toBe(false);
   });
 });

@@ -7,7 +7,6 @@ const rules = DEFAULT_RULES.map((r, i) => ({
   ...r,
   id: String(i),
   enabled: true,
-  whatsapp: false,
 }));
 
 describe("reminder timing", () => {

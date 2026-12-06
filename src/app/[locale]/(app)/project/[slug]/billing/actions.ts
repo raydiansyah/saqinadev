@@ -6,9 +6,9 @@ import { runAction } from "@/lib/actions";
 import { requireActor } from "@/lib/auth/server";
 import { createInvoice, transitionInvoice } from "@/lib/billing/invoices";
 import { recordPayment, voidPayment } from "@/lib/billing/payments";
-import { issueReceiptForPayment } from "@/lib/billing/receipts";
+import { issueMissingReceipts, issueReceiptForPayment } from "@/lib/billing/receipts";
 import { setPaymentSchedule } from "@/lib/billing/terms";
-import { sendClientReminder } from "@/lib/reminders/manual";
+import { sendClientReminder, setInvoiceReminders } from "@/lib/reminders/manual";
 import { parse } from "@/lib/validation";
 
 const refresh = () => revalidatePath("/[locale]/project/[slug]", "layout");
@@ -69,5 +69,23 @@ export async function remindInvoiceAction(slug: string, invoiceId: string) {
       entityType: "invoice",
       entityId: invoiceId,
     });
+  });
+}
+
+/** Automatic reminders on or off for one invoice. */
+export async function setInvoiceRemindersAction(slug: string, invoiceId: string, enabled: boolean) {
+  return runAction("invoice.reminders", { slug, invoiceId, enabled }, async () => {
+    const result = await setInvoiceReminders(await requireActor(), slug, invoiceId, { enabled });
+    refresh();
+    return result;
+  });
+}
+
+/** Every payment that has no receipt yet gets one, in one step. */
+export async function issueMissingReceiptsAction(slug: string) {
+  return runAction("receipt.issue_missing", { slug }, async () => {
+    const result = await issueMissingReceipts(await requireActor(), slug);
+    refresh();
+    return result;
   });
 }

@@ -31,6 +31,10 @@ While it is locked, every document still carries the default Saqina logo as its 
 - [Solv Legal, white label SaaS agreement guide](https://solvlegal.com/blogs/white-label-saas-agreement-explained-2026/): branding rights, term, and removing the provider's marks on termination.
 - [LicenseSaaS, things to check before buying white label](https://licensesaas.com/resources/white-label-saas-things-to-check-before-buying): full rebrand versus a partial "powered by" mark.
 
+## Agreement template (platform owner)
+
+Opening white label stays a manual decision of the platform owner. To save writing the agreement by hand, **Settings > White label** shows an **Agreement template** card to the platform owner. Pick the customer and a language, then press **Generate template**. The text is filled in from that customer's own record: legal name, tax number, address, owner contact, brand name and the plan or agreement reference. Anything the record does not have stays as a `[PLACEHOLDER]`. Copy it or download it as a Markdown file, fill in the gaps and have the company's lawyer review it. Generating a template opens nothing.
+
 ## What may carry your brand
 
 You set these under Settings > White label, once white label is open. Only an owner or admin can change them, never a client.

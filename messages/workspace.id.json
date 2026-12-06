@@ -138,7 +138,8 @@
       "sendChanges": "Kirim ke tim",
       "share": "Bagikan ke klien",
       "shareFirst": "Klien menandatangani apa yang bisa dibacanya. Bagikan dokumen yang sudah disetujui agar klien bisa menandatangani.",
-      "remind": "Ingatkan klien untuk menandatangani"
+      "remind": "Ingatkan klien untuk menandatangani",
+      "reminded": "Pengingat terkirim ke klien."
     },
     "letterhead": {
       "issuedBy": "Diterbitkan oleh {name}",

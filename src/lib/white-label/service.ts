@@ -5,16 +5,18 @@ import { recordAudit } from "@/lib/audit/service";
 import type { Actor } from "@/lib/auth/actor";
 import { todayIso } from "@/lib/billing/rules";
 import { db } from "@/lib/db/client";
-import { organizationMembers, organizations, whiteLabelGrants } from "@/lib/db/schema";
+import { organizationMembers, organizations, users, whiteLabelGrants } from "@/lib/db/schema";
 import { AppError } from "@/lib/errors";
 import { isPlatformOwner } from "@/lib/platform/roles";
 import { parse } from "@/lib/validation";
+import { loadIssuer } from "./brand";
 import {
   evaluateGrant,
   WHITE_LABEL_BASES,
   type WhiteLabelGrant,
   type WhiteLabelState,
 } from "./policy";
+import { renderWhiteLabelTemplate } from "./template";
 
 async function openGrant(orgId: string): Promise<WhiteLabelGrant | null> {
   const [row] = await db
@@ -154,4 +156,45 @@ export async function revokeWhiteLabel(actor: Actor, raw: unknown) {
       entityId: organizationId,
     });
   });
+}
+
+const templateInput = z.object({ organizationId: z.uuid(), locale: z.enum(["en", "id"]) });
+
+/**
+ * The white-label agreement for one organization, filled from its own record: legal name, tax
+ * number, address, the owner's contact, its brand and the grant that opened it. The platform
+ * owner reads it, edits it and signs it outside Saqina; generating it opens nothing.
+ */
+export async function generateWhiteLabelTemplate(actor: Actor, raw: unknown) {
+  const { organizationId, locale } = parse(templateInput, raw);
+  await requirePlatformOwner(actor);
+  const [org] = await db
+    .select({ name: organizations.name, ownerName: users.name, ownerEmail: users.email })
+    .from(organizations)
+    .innerJoin(users, eq(users.id, organizations.ownerId))
+    .where(eq(organizations.id, organizationId));
+  if (!org) throw new AppError("NOT_FOUND");
+  const [issuer, grant] = await Promise.all([
+    loadIssuer(organizationId, org.name),
+    openGrant(organizationId),
+  ]);
+  const open = grant && !grant.revokedAt ? grant : null;
+  const markdown = renderWhiteLabelTemplate(locale, {
+    customerName: issuer.name,
+    taxNumber: issuer.taxNumber,
+    address: issuer.address,
+    contactName: org.ownerName,
+    contactEmail: org.ownerEmail,
+    brandName: issuer.brand?.name ?? null,
+    basis: open?.basis ?? null,
+    reference: open?.reference ?? null,
+    validUntil: open?.validUntil ?? null,
+    date: todayIso(),
+  });
+  const slug =
+    issuer.name
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || "customer";
+  return { markdown, filename: `white-label-agreement-${slug}.md` };
 }

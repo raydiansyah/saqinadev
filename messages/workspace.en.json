@@ -138,7 +138,8 @@
       "sendChanges": "Send to the team",
       "share": "Share with the client",
       "shareFirst": "The client signs what they can read. Share the approved document with them so they can sign.",
-      "remind": "Remind the client to sign"
+      "remind": "Remind the client to sign",
+      "reminded": "Reminder sent to the client."
     },
     "letterhead": {
       "issuedBy": "Issued by {name}",

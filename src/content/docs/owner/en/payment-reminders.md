@@ -22,10 +22,21 @@ Each rule goes to the team, the client or both. A client only receives reminders
 
 ## Where reminders arrive
 
-Every reminder appears in notifications. It also goes out by email when an email provider is set up. A rule that goes to the client can also send a WhatsApp message to the client's phone number: switch on **WhatsApp** next to it. The number comes from the client's record and is read in the forms `0812...`, `+62 812...` and `62812...`. A client without a usable number is skipped, and the skip is recorded.
-
-WhatsApp has no provider connected yet, so for now a rule that asks for it is recorded as skipped in production.
+Every reminder appears in notifications. It also goes out by email when an email provider is set up. WhatsApp is not sent by Saqina. See "Remind one client now" below for the WhatsApp link.
 
 ## Run now
 
 Press **Run now** to run the same job for your organization straight away. It says how many reminders were sent and how many had already gone out.
+
+
+## Remind one client now
+
+On the billing page, an open invoice has a **Remind client** button. An agreement that is approved, shared and waiting for the client's signature has **Remind the client to sign** under its signing steps. Each sends one reminder to the client's portal users straight away and shows "Reminder sent to the client." A second press on the same day for the same item is refused with a message, so a client is never nagged twice in a day.
+
+## Reminders on an invoice
+
+Each open invoice in **Billing** has a **Reminder** column with three controls:
+
+- **Enable reminder** or **Reminders on**: switches the daily rules on or off for that invoice only. New invoices start with reminders on. Turn it off for an invoice the client agreed to pay late.
+- **Send reminder (email)**: sends the reminder by email now, as described above.
+- **WhatsApp**: opens WhatsApp with the message already written, through a `wa.me` link. You press send yourself, so nothing goes out from Saqina and nothing is stored. The number comes from the client's record and is read in the forms `0812...`, `+62 812...` and `62812...`. Without a usable number the invoice shows "No WhatsApp number".

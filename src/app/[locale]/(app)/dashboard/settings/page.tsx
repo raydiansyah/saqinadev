@@ -56,6 +56,20 @@ export default async function AccountSettingsPage() {
           </Link>
         </section>
         {owner ? (
+          <section aria-labelledby="themes-heading" className="rounded-lg border border-border p-5">
+            <h2 id="themes-heading" className="font-medium">
+              {t("designThemes.linkTitle")}
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("designThemes.linkBody")}</p>
+            <Link
+              href="/dashboard/settings/themes"
+              className={buttonVariants({ variant: "outline", className: "mt-3" })}
+            >
+              {t("designThemes.openPage")}
+            </Link>
+          </section>
+        ) : null}
+        {owner ? (
           <section
             aria-labelledby="registration-heading"
             className="rounded-lg border border-border p-5"

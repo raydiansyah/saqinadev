@@ -272,7 +272,30 @@
             "dimensions": "The logo must be between 32 and 1600 px on each side."
           }
         }
+      },
+      "template": {
+        "title": "Agreement template",
+        "body": "Writes the white-label agreement from one customer's own record: legal name, tax number, address, the owner's contact, brand name and the plan or agreement that opened it. Whether white label opens stays your decision; this opens nothing.",
+        "organization": "Customer",
+        "language": "Language",
+        "generate": "Generate template",
+        "placeholders": "Anything the customer's record does not have is left as a [PLACEHOLDER]. Fill it in, then have the company's lawyer review it.",
+        "text": "Agreement text",
+        "copy": "Copy",
+        "copied": "Copied",
+        "download": "Download .md"
       }
+    },
+    "designThemes": {
+      "title": "Design themes",
+      "intro": "The 21 design themes Saqina knows, each drawn with its own colours, type and shapes. A reference for the platform admin: clients do not see or pick them.",
+      "tiersTitle": "How themes are labelled",
+      "categoriesNav": "Theme categories",
+      "bestFor": "Best for: {value}",
+      "dashboardPreview": "Dashboard preview",
+      "linkTitle": "Design themes",
+      "linkBody": "The 21 design themes, with a preview of each. Only platform owners see this.",
+      "openPage": "Open design themes"
     }
   }
 }

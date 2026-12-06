@@ -63,18 +63,6 @@ export async function setRuleEnabled(actor: Actor, input: unknown) {
   if (!row) throw new AppError("NOT_FOUND");
 }
 
-/** Also send a rule's client reminders by WhatsApp, or stop doing so. */
-export async function setRuleWhatsapp(actor: Actor, input: unknown) {
-  const { id, whatsapp } = parse(z.object({ id: z.uuid(), whatsapp: z.boolean() }), input);
-  const { org } = await requireOrg(actor, "billing:write");
-  const [row] = await db
-    .update(reminderRules)
-    .set({ whatsapp })
-    .where(and(eq(reminderRules.id, id), eq(reminderRules.organizationId, org.id)))
-    .returning({ id: reminderRules.id });
-  if (!row) throw new AppError("NOT_FOUND");
-}
-
 interface Candidate {
   kind: ReminderKind;
   projectId: string;
@@ -103,6 +91,7 @@ async function candidates(organizationId: string): Promise<Candidate[]> {
           live,
           inArray(invoices.status, ["issued", "sent", "partially_paid"]),
           isNotNull(invoices.dueDate),
+          eq(invoices.remindersEnabled, true),
         ),
       ),
     db
@@ -235,7 +224,6 @@ async function runForOrg(organizationId: string, today: string): Promise<[number
             href: `/portal/projects/${c.projectSlug}${c.clientPath}`,
             dedupKey: `reminder:${claimed.id}`,
             email: true,
-            whatsapp: rule.whatsapp,
           }),
         );
       const recipients = out.reduce((a, p) => a + p.ids.length, 0);

@@ -7,7 +7,11 @@ import { requireActor } from "@/lib/auth/server";
 import { AppError } from "@/lib/errors";
 import { setRegistrationEnabled } from "@/lib/platform/settings";
 import { removeLogo, saveBrand, saveLogo } from "@/lib/white-label/brand";
-import { grantWhiteLabel, revokeWhiteLabel } from "@/lib/white-label/service";
+import {
+  generateWhiteLabelTemplate,
+  grantWhiteLabel,
+  revokeWhiteLabel,
+} from "@/lib/white-label/service";
 
 export async function setRegistrationAction(input: unknown) {
   return runAction("platform.registration", {}, async () => {
@@ -61,4 +65,11 @@ export async function removeLogoAction() {
     await removeLogo(await requireActor());
     revalidatePath("/[locale]", "layout");
   });
+}
+
+/** The agreement text filled from one organization's record. Read only: it opens nothing. */
+export async function whiteLabelTemplateAction(input: unknown) {
+  return runAction("whitelabel.template", {}, async () =>
+    generateWhiteLabelTemplate(await requireActor(), input),
+  );
 }

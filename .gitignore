@@ -78,3 +78,9 @@ supabase/
 /e2e/.seed.json
 /test-results/
 /playwright-report/
+
+# Local AI-tool and editor state
+.context/
+.cursorrules/
+.kiro/
+.vscode/

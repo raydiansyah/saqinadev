@@ -21,7 +21,16 @@ function useKey(error: ErrorLike): string | null {
 
 export function EngagementError({ error }: { error: ErrorLike }) {
   const t = useTranslations("engagement.errors");
+  const billing = useTranslations("billing.errors");
   const key = useKey(error);
+  // Manual reminders report "billing.remindedToday" and "billing.noRecipients".
+  const billingKey = error?.field?.startsWith("billing.") ? error.field.slice(8) : null;
+  if (error && billingKey && billing.has(billingKey as never))
+    return (
+      <Notice tone="error" className="mt-3">
+        {billing(billingKey as never)}
+      </Notice>
+    );
   if (error && key)
     return (
       <Notice tone="error" className="mt-3">

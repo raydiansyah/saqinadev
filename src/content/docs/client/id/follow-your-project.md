@@ -63,7 +63,7 @@ Proposal, perjanjian, serah terima, dan perjanjian pemeliharaan ditandatangani k
 
 ## Pengingat
 
-Saat invoice hampir jatuh tempo atau sudah terlambat, atau perjanjian menunggu tanda tangan Anda, Anda mendapat notifikasi dan email. Tim juga bisa menghubungi Anda lewat WhatsApp jika memiliki nomor telepon Anda. Ikon lonceng memuat semua yang baru.
+Saat invoice hampir jatuh tempo atau sudah terlambat, atau perjanjian menunggu tanda tangan Anda, Anda mendapat notifikasi dan email. Tim juga bisa mengirim pesan WhatsApp dari ponselnya sendiri jika memiliki nomor Anda. Ikon lonceng memuat semua yang baru.
 
 ## Jika ada yang tidak muncul
 

@@ -30,7 +30,9 @@ Mencatat pembayaran langsung menerbitkan kwitansinya, bernomor seperti `KWT-2026
 
 Pakai **Cetak atau simpan sebagai PDF** atau **Unduh PDF** di halaman kwitansi atau invoice.
 
-Pembayaran yang dicatat sebelum fitur kwitansi ada menampilkan **Terbitkan kwitansi** di riwayat. Tekan sekali untuk membuat kwitansinya.
+Pembayaran yang dicatat sebelum fitur kwitansi ada menampilkan **Terbitkan kwitansi** di riwayat. Tekan sekali untuk membuat kwitansinya, atau tekan **Buat semua kwitansi yang belum ada** di atas riwayat untuk membuat semuanya sekaligus. Tombol yang sama di **Pembayaran** pada dashboard mencakup semua proyek organisasi Anda. Pembayaran yang sudah punya kwitansi dilewati.
+
+Klien membayar langsung kepada Anda (misalnya transfer bank). Saqina tidak menampung uang: setelah uangnya masuk, Anda mengonfirmasinya sendiri dengan **Catat pembayaran**.
 
 ## Memperbaiki kesalahan
 

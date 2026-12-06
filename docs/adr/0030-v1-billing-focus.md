@@ -15,7 +15,8 @@ code, most of the tests and most of the operating cost, and none of them is need
 - v1 keeps invoices, payments, receipts (kwitansi), two-party contract signing, payment and signature
   reminders, the client portal, meetings, maintenance plans and white label. Everything else is removed
   from the main branch: the assistant, brain, memory, MCP, Studio, agents, executions, CLI providers,
-  imports, requirements, PRD, plan, tasks, interview, services catalogue and theme catalogue. Client
+  imports, requirements, PRD, plan, tasks, interview and services catalogue. The theme catalogue stays as an
+  admin-only page (Settings > Design themes, platform owners). Client
   requests, messages, approvals and change requests go too.
 - A project becomes a plain container (name, description, optional client). The interview that named and
   classified a project is replaced by a form.

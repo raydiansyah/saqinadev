@@ -12,7 +12,6 @@ export interface RuleLike {
   offsetDays: number;
   audience: ReminderAudience;
   enabled: boolean;
-  whatsapp: boolean;
 }
 
 export const DEFAULT_RULES: {

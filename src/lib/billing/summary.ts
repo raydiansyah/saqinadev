@@ -1,5 +1,5 @@
 import "server-only";
-import { and, desc, eq, gte, inArray, ne } from "drizzle-orm";
+import { and, count, desc, eq, gte, inArray, isNull, ne } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { invoices, payments, projects, receipts } from "@/lib/db/schema";
 import type { Currency, EffectiveInvoiceStatus, PaymentMethod } from "@/lib/domain/business";
@@ -23,6 +23,7 @@ export interface InvoiceRow {
   amountPaid: number;
   balance: number;
   termId: string | null;
+  remindersEnabled: boolean;
 }
 
 export interface LedgerEntry {
@@ -63,6 +64,7 @@ export function toInvoiceRow(i: typeof invoices.$inferSelect, today = todayIso()
     amountPaid: i.amountPaid,
     balance: balanceDue(i),
     termId: i.termId,
+    remindersEnabled: i.remindersEnabled,
   };
 }
 
@@ -202,6 +204,23 @@ export async function orgPayments(organizationId: string) {
     .where(eq(invoices.organizationId, organizationId))
     .orderBy(desc(payments.paidAt), desc(payments.createdAt))
     .limit(500);
+}
+
+/** How many confirmed payments of the organization have no receipt yet. */
+export async function orgMissingReceipts(organizationId: string): Promise<number> {
+  const [row] = await db
+    .select({ n: count() })
+    .from(payments)
+    .innerJoin(invoices, eq(invoices.id, payments.invoiceId))
+    .leftJoin(receipts, eq(receipts.paymentId, payments.id))
+    .where(
+      and(
+        eq(invoices.organizationId, organizationId),
+        eq(payments.status, "confirmed"),
+        isNull(receipts.id),
+      ),
+    );
+  return row?.n ?? 0;
 }
 
 /** Totals for several projects at once (dashboard cards, portal list). */

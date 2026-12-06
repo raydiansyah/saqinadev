@@ -63,7 +63,9 @@ export function InvoicePdf(f: InvoiceFile) {
           {f.client ? (
             <>
               <Text style={s.strong}>{f.client.name}</Text>
-              {f.client.company ? <Text>{f.client.company}</Text> : null}
+              {f.client.company && f.client.company !== f.client.name ? (
+                <Text>{f.client.company}</Text>
+              ) : null}
               {f.client.address ? <Text>{f.client.address}</Text> : null}
             </>
           ) : (
@@ -173,7 +175,9 @@ export function ReceiptPdf(f: ReceiptFile) {
         {f.client ? (
           <>
             <Text style={s.strong}>{f.client.name}</Text>
-            {f.client.company ? <Text>{f.client.company}</Text> : null}
+            {f.client.company && f.client.company !== f.client.name ? (
+              <Text>{f.client.company}</Text>
+            ) : null}
             {f.client.address ? <Text>{f.client.address}</Text> : null}
           </>
         ) : (
@@ -182,7 +186,9 @@ export function ReceiptPdf(f: ReceiptFile) {
       </View>
       <View style={{ marginBottom: 14 }}>
         <Text style={s.label}>{l.amount}</Text>
-        <Text style={{ fontFamily: "Courier", fontSize: 18 }}>{f.amount}</Text>
+        <Text style={{ fontFamily: "Courier", fontSize: 18, lineHeight: 1.3, marginBottom: 2 }}>
+          {f.amount}
+        </Text>
         <Text style={{ marginTop: 4 }}>
           <Text style={s.strong}>{l.inWords}: </Text>
           {f.words}
@@ -209,7 +215,7 @@ export function ReceiptPdf(f: ReceiptFile) {
       </View>
       <View style={{ marginTop: 24, flexDirection: "row", justifyContent: "space-between" }}>
         <Text style={{ color: "#6b645e" }}>{l.issuedOn}</Text>
-        <View style={{ textAlign: "right" }}>
+        <View style={{ alignItems: "flex-end" }}>
           <Text style={s.label}>{l.issuedBy}</Text>
           <Text style={[s.strong, { marginTop: 28 }]}>{f.issuer.name}</Text>
         </View>

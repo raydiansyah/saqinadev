@@ -31,8 +31,6 @@ On GitHub (repository settings):
 
 - Variables: `NEXT_PUBLIC_SITE_URL` (for example `https://saqina.dev`) and `NEXT_PUBLIC_TURNSTILE_SITE_KEY`.
   They are fixed into the image at build time.
-- Secret `BUILD_DATABASE_URL`: a read-only role on the production database. The build prerenders the
-  public `/services` pages from it, as Vercel's build does.
 - Push to `main` (or run the Image workflow by hand): `image.yml` publishes
   `ghcr.io/raydiansyah/saqinadev:<commit>` and `:main`.
 
@@ -223,22 +221,32 @@ curl -s -H "Authorization: Bearer $CRON_SECRET" https://www.saqina.dev/api/cron/
 The answer is `{"organizations":N,"sent":N,"skipped":N}`. An owner or admin can also press "Run now" on
 the Reminders page; that runs the same job for one organization.
 
-## WhatsApp reminders
+## WhatsApp reminders (manual)
 
-A reminder rule can also send its client reminder to the client's phone number. No provider is connected:
-`WHATSAPP_PROVIDER=console` prints the message (number masked) outside production and, in production,
-sends nothing and records the delivery as `skipped`. To see what happened:
+There is no WhatsApp provider and nothing to configure. On an open invoice the team presses
+**WhatsApp**: the browser opens `https://wa.me/<number>?text=...` with the reminder written, and the person
+presses send in WhatsApp. Saqina sends nothing and stores neither the number nor the text.
+Decision: [ADR 0031](adr/0031-manual-whatsapp-payments-and-white-label-template.md).
+
+If the button says "No WhatsApp number", the client's phone is empty or cannot be placed. The field accepts
+`0812...`, `+62 812...` and `62812...`; fix it under the client. The old `WHATSAPP_PROVIDER` variable and the
+`reminder_rules.whatsapp` column are unused and can be removed from the environment.
+
+Automatic reminders can be switched off for one invoice with its **Automatic reminders** button; the audit log
+records it as `invoice.reminders_toggled`.
+
+## Receipts for earlier payments
+
+Payments recorded before receipts existed have none. **Payments > Create all missing receipts** (or the same
+button on a project's billing page) creates them in one step, oldest payment first, with the next numbers of
+the year. A voided payment gets none. It is safe to press twice. To count what is missing:
 
 ```sql
-select channel, status, error, count(*) from notification_deliveries
-where channel = 'whatsapp' group by 1, 2, 3;
+select count(*) from payments p
+join invoices i on i.id = p.invoice_id
+left join receipts r on r.payment_id = p.id
+where p.status = 'confirmed' and r.id is null;
 ```
-
-`error = no_phone` means the client has no usable number (the field accepts `0812...`, `+62 812...`, `62812...`).
-To connect a provider, add a sender in `src/lib/notifications/channels/whatsapp.ts`, register its name in
-`getWhatsappSender`, set `WHATSAPP_PROVIDER`, and send one reminder to a test number before turning rules on.
-Meta's Cloud API needs a verified business number and approved message templates for business-started
-messages.
 
 ## White label
 

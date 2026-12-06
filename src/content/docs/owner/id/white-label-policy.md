@@ -31,6 +31,10 @@ Selama terkunci, setiap dokumen tetap membawa logo Saqina bawaan sebagai kop dan
 - [Solv Legal, panduan perjanjian white label SaaS](https://solvlegal.com/blogs/white-label-saas-agreement-explained-2026/): hak merek, masa berlaku, dan penghapusan merek saat berakhir.
 - [LicenseSaaS, hal yang diperiksa sebelum membeli white label](https://licensesaas.com/resources/white-label-saas-things-to-check-before-buying): rebrand penuh dibandingkan tanda "powered by" sebagian.
 
+## Template perjanjian (pemilik platform)
+
+Membuka white label tetap keputusan manual pemilik platform. Agar perjanjian tidak ditulis dari nol, **Pengaturan > White label** menampilkan kartu **Template perjanjian** bagi pemilik platform. Pilih pelanggan dan bahasa, lalu tekan **Buat template**. Teksnya terisi dari data pelanggan itu sendiri: nama hukum, NPWP, alamat, kontak pemilik, nama merek, dan rujukan paket atau perjanjian. Yang tidak ada di data tetap berupa `[PLACEHOLDER]`. Salin atau unduh sebagai berkas Markdown, lengkapi bagian yang kosong, lalu minta pengacara perusahaan meninjaunya. Membuat template tidak membuka apa pun.
+
 ## Yang boleh diberi merek
 
 Anda mengaturnya di Pengaturan > White label, setelah white label terbuka. Hanya owner atau admin yang bisa mengubahnya, tidak pernah klien.

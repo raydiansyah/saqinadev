@@ -66,7 +66,20 @@
       "cancelConfirm": "Batalkan invoice",
       "recordPayment": "Catat pembayaran",
       "view": "Lihat",
-      "remind": "Ingatkan klien"
+      "remind": "Kirim reminder (email)",
+      "reminded": "Reminder dikirim ke email klien.",
+      "reminder": "Reminder",
+      "remindersOn": "Reminder otomatis aktif",
+      "remindersOff": "Reminder otomatis mati",
+      "remindersEnable": "Aktifkan reminder",
+      "remindersDisable": "Matikan reminder",
+      "remindersEnableFor": "Aktifkan reminder otomatis untuk {invoice}",
+      "remindersDisableFor": "Matikan reminder otomatis untuk {invoice}",
+      "remindersSaved": "Pengaturan reminder disimpan.",
+      "whatsapp": "WhatsApp",
+      "whatsappFor": "Ingatkan {invoice} lewat WhatsApp (membuka WhatsApp dengan pesan siap kirim)",
+      "whatsappNoPhone": "Tanpa nomor WhatsApp",
+      "whatsappNoPhoneHint": "Isi nomor telepon klien untuk mengirim reminder lewat WhatsApp."
     },
     "statuses": {
       "draft": "Draf",
@@ -137,7 +150,11 @@
       "reasonPlaceholder": "Tercatat dua kali karena salah input",
       "voidConfirm": "Batalkan pembayaran",
       "receipt": "Kwitansi",
-      "issueReceipt": "Terbitkan kwitansi"
+      "issueReceipt": "Terbitkan kwitansi",
+      "issueMissing": "Buat semua kwitansi yang belum ada ({count})",
+      "issueMissingBody": "Pembayaran yang dicatat sebelum kwitansi ada mendapat satu kwitansi masing-masing, bernomor sesuai urutan pembayaran.",
+      "issuedMissing": "{count} kwitansi dibuat.",
+      "noneMissing": "Setiap pembayaran sudah punya kwitansi."
     },
     "errors": {
       "termsMismatch": "Total termin harus sama dengan nilai proyek.",

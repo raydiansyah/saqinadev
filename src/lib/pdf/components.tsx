@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
 import { type Block, type Inline, parseMarkdown } from "./markdown";
@@ -14,6 +16,19 @@ export interface PdfIssuer {
   address: string | null;
   /** Brand name and logo while white label is open; null means the Saqina look. */
   brand: { name: string | null; logo: { data: Buffer; format: "png" | "jpg" } | null } | null;
+}
+
+/** Saqina's mark (the dark "S" reads on white paper). Read once; the image ships in /public. */
+let saqinaMark: Buffer | null | undefined;
+function loadSaqinaMark(): Buffer | null {
+  if (saqinaMark === undefined) {
+    try {
+      saqinaMark = readFileSync(join(process.cwd(), "public", "brand", "logo-mark.png"));
+    } catch {
+      saqinaMark = null;
+    }
+  }
+  return saqinaMark;
 }
 
 const INK = "#1f1b18";
@@ -40,10 +55,14 @@ export const s = StyleSheet.create({
   },
   logo: { height: 34, maxWidth: 140, objectFit: "contain" },
   brandName: { fontSize: 15, fontFamily: "Helvetica-Bold" },
+  saqinaLine: { flexDirection: "row", alignItems: "center", gap: 6 },
+  saqinaMark: { width: 30, height: 30 },
+  creditLine: { flexDirection: "row", alignItems: "center", justifyContent: "flex-end", gap: 4 },
+  creditMark: { width: 14, height: 14 },
   issuerBlock: { marginTop: 6, color: MUTED, fontSize: 9 },
   headRight: { textAlign: "right", color: MUTED, fontSize: 9 },
   ref: { fontFamily: "Courier", color: INK, fontSize: 10 },
-  title: { fontSize: 20, fontFamily: "Helvetica-Bold", marginBottom: 2 },
+  title: { fontSize: 20, lineHeight: 1.2, fontFamily: "Helvetica-Bold", marginBottom: 4 },
   sub: { color: MUTED, marginBottom: 14 },
   label: { color: MUTED, fontSize: 8, marginBottom: 2, textTransform: "uppercase" },
   strong: { fontFamily: "Helvetica-Bold" },
@@ -118,11 +137,19 @@ function Head({
   poweredBy: string;
 }) {
   const branded = issuer.brand !== null;
+  const mark = loadSaqinaMark();
   return (
     <View style={s.head}>
       <View>
         {issuer.brand?.logo ? <Image src={issuer.brand.logo} style={s.logo} /> : null}
-        <Text style={s.brandName}>{branded ? (issuer.brand?.name ?? "") : "saqina.dev"}</Text>
+        {branded ? (
+          <Text style={s.brandName}>{issuer.brand?.name ?? ""}</Text>
+        ) : (
+          <View style={s.saqinaLine}>
+            {mark ? <Image src={{ data: mark, format: "png" }} style={s.saqinaMark} /> : null}
+            <Text style={s.brandName}>saqinadev</Text>
+          </View>
+        )}
         {branded ? (
           <View style={s.issuerBlock}>
             <Text style={s.strong}>{issuer.name}</Text>
@@ -133,7 +160,12 @@ function Head({
       </View>
       <View style={s.headRight}>
         {reference ? <Text style={s.ref}>{reference}</Text> : null}
-        {branded ? <Text>{poweredBy}</Text> : null}
+        {branded ? (
+          <View style={s.creditLine}>
+            {mark ? <Image src={{ data: mark, format: "png" }} style={s.creditMark} /> : null}
+            <Text>{poweredBy}</Text>
+          </View>
+        ) : null}
       </View>
     </View>
   );

@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import {
+  issueMissingReceiptsAction,
   issueReceiptAction,
   voidPaymentAction,
 } from "@/app/[locale]/(app)/project/[slug]/billing/actions";
@@ -38,6 +39,8 @@ export function LedgerTable({
   const id = useId();
   const [voiding, setVoiding] = useState<LedgerEntry | null>(null);
   const { pending, error, run, clear } = useRun();
+  const [made, setMade] = useState<number | null>(null);
+  const missing = ledger.filter((e) => e.status === "confirmed" && !e.receiptId).length;
   const close = () => {
     clear();
     setVoiding(null);
@@ -49,6 +52,31 @@ export function LedgerTable({
         {t("title")}
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{t("hint")}</p>
+      {canWrite && missing > 0 ? (
+        <div className="mt-4 rounded-md border border-border p-3">
+          <p className="text-sm text-muted-foreground">{t("issueMissingBody")}</p>
+          <Button
+            className="mt-2"
+            size="sm"
+            variant="outline"
+            disabled={pending}
+            onClick={() => {
+              setMade(null);
+              run<{ created: number }>(
+                () => issueMissingReceiptsAction(slug),
+                (result) => setMade(result.created),
+              );
+            }}
+          >
+            {t("issueMissing", { count: missing })}
+          </Button>
+        </div>
+      ) : null}
+      {made !== null && !error ? (
+        <p role="status" className="mt-3 text-sm text-success">
+          {t("issuedMissing", { count: made })}
+        </p>
+      ) : null}
       {ledger.length === 0 ? (
         <p className="mt-4 text-sm text-muted-foreground">{t("empty")}</p>
       ) : (

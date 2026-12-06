@@ -2,6 +2,7 @@ import "server-only";
 import { and, eq, inArray, notExists } from "drizzle-orm";
 import * as z from "zod";
 import { recordActivity } from "@/lib/activity/service";
+import { recordAudit } from "@/lib/audit/service";
 import type { Actor } from "@/lib/auth/actor";
 import { loadProjectAccess } from "@/lib/auth/permissions";
 import { todayIso } from "@/lib/billing/rules";
@@ -116,4 +117,37 @@ export async function remindDocumentSignature(actor: Actor, slug: string, docSlu
     .where(and(eq(documents.projectId, project.id), eq(documents.slug, docSlug)));
   if (!doc) throw new AppError("NOT_FOUND");
   return sendClientReminder(actor, slug, { entityType: "document", entityId: doc.id });
+}
+
+/**
+ * Switches the automatic reminders of one invoice on or off. The rules (when, who) stay the
+ * organization's; this only says whether this invoice takes part. Audited.
+ */
+export async function setInvoiceReminders(
+  actor: Actor,
+  slug: string,
+  invoiceId: string,
+  raw: unknown,
+) {
+  const { enabled } = parse(z.object({ enabled: z.boolean() }), raw);
+  if (!z.uuid().safeParse(invoiceId).success) throw new AppError("NOT_FOUND");
+  await db.transaction(async (tx) => {
+    const { project } = await loadProjectAccess(actor, { slug }, "billing:write", tx);
+    const [row] = await tx
+      .update(invoices)
+      .set({ remindersEnabled: enabled })
+      .where(and(eq(invoices.id, invoiceId), eq(invoices.projectId, project.id)))
+      .returning({ id: invoices.id, number: invoices.number });
+    if (!row) throw new AppError("NOT_FOUND");
+    await recordAudit(tx, {
+      actorId: actor.id,
+      scope: "project",
+      projectId: project.id,
+      type: "invoice.reminders_toggled",
+      entityType: "invoice",
+      entityId: row.id,
+      metadata: { number: row.number, enabled },
+    });
+  });
+  return { enabled };
 }

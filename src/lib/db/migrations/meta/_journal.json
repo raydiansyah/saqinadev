@@ -323,6 +323,13 @@
       "when": 1794527410646,
       "tag": "0045_drop_removed_features",
       "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1796557335634,
+      "tag": "0046_invoice_reminders_switch",
+      "breakpoints": true
     }
   ]
 }

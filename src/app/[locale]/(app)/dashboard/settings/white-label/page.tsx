@@ -10,6 +10,7 @@ import { WHITE_LABEL_MAY, WHITE_LABEL_NEVER } from "@/lib/white-label/policy";
 import { listWhiteLabel } from "@/lib/white-label/service";
 import { BrandForm } from "./brand-form";
 import { WhiteLabelAdmin } from "./white-label-admin";
+import { WhiteLabelTemplate } from "./white-label-template";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("app.whiteLabel");
@@ -135,6 +136,10 @@ export default async function WhiteLabelPage() {
             </Link>
           </p>
         </section>
+
+        {owner ? (
+          <WhiteLabelTemplate orgs={orgs.map((o) => ({ id: o.organizationId, name: o.name }))} />
+        ) : null}
 
         {owner ? (
           <WhiteLabelAdmin

@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq } from "drizzle-orm";
+import { and, asc, eq, isNull, type SQL } from "drizzle-orm";
 import * as z from "zod";
 import { recordActivity } from "@/lib/activity/service";
 import type { Actor } from "@/lib/auth/actor";
@@ -8,6 +8,7 @@ import { db, type Tx } from "@/lib/db/client";
 import { clients, invoices, organizations, payments, projects, receipts } from "@/lib/db/schema";
 import type { Currency, PaymentMethod } from "@/lib/domain/business";
 import { AppError } from "@/lib/errors";
+import { requireOrg } from "@/lib/organizations/service";
 import { type IssuerView, loadIssuer } from "@/lib/white-label/brand";
 import { nextSequence } from "./numbering";
 import { receiptNumber, todayIso } from "./rules";
@@ -169,4 +170,75 @@ export async function issueReceiptForPayment(actor: Actor, slug: string, payment
     });
     return receipt;
   });
+}
+
+/**
+ * Issues every receipt that is missing in one step, oldest payment first, so the numbers follow
+ * the order the money came in. Voided payments get none. The unique index on the payment makes a
+ * second click (or a second tab) harmless: each payment is locked and checked again before it
+ * is numbered. Returns how many receipts were created.
+ */
+async function issueMissing(tx: Tx, actorId: string, scope: SQL | undefined) {
+  const rows = await tx
+    .select({
+      payment: payments,
+      invoice: invoices,
+      projectClientId: projects.clientId,
+    })
+    .from(payments)
+    .innerJoin(invoices, eq(invoices.id, payments.invoiceId))
+    .innerJoin(projects, eq(projects.id, payments.projectId))
+    .leftJoin(receipts, eq(receipts.paymentId, payments.id))
+    .where(and(scope, eq(payments.status, "confirmed"), isNull(receipts.id)))
+    .orderBy(asc(payments.paidAt), asc(payments.createdAt), asc(payments.id));
+  let created = 0;
+  for (const row of rows) {
+    const [locked] = await tx
+      .select({ id: payments.id })
+      .from(payments)
+      .where(and(eq(payments.id, row.payment.id), eq(payments.status, "confirmed")))
+      .for("update");
+    if (!locked) continue;
+    const [existing] = await tx
+      .select({ id: receipts.id })
+      .from(receipts)
+      .where(eq(receipts.paymentId, row.payment.id));
+    if (existing) continue;
+    const receipt = await issueReceiptTx(tx, {
+      organizationId: row.invoice.organizationId,
+      projectId: row.payment.projectId,
+      clientId: row.invoice.clientId ?? row.projectClientId,
+      invoiceId: row.invoice.id,
+      payment: row.payment,
+      actorId,
+    });
+    await recordActivity(tx, {
+      projectId: row.payment.projectId,
+      actorId,
+      type: "receipt.issued",
+      entityType: "receipt",
+      entityId: receipt.id,
+      metadata: { number: receipt.number, backfill: true },
+    });
+    created += 1;
+  }
+  return created;
+}
+
+/** All missing receipts of one project. */
+export async function issueMissingReceipts(actor: Actor, slug: string) {
+  const created = await db.transaction(async (tx) => {
+    const { project } = await loadProjectAccess(actor, { slug }, "billing:write", tx);
+    return issueMissing(tx, actor.id, eq(payments.projectId, project.id));
+  });
+  return { created };
+}
+
+/** All missing receipts of the organization, across its projects (payments from before receipts). */
+export async function issueMissingReceiptsForOrg(actor: Actor) {
+  const { org } = await requireOrg(actor, "billing:write");
+  const created = await db.transaction((tx) =>
+    issueMissing(tx, actor.id, eq(invoices.organizationId, org.id)),
+  );
+  return { created };
 }

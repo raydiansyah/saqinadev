@@ -98,7 +98,7 @@ export const reminderRules = pgTable(
     offsetDays: integer("offset_days").notNull(),
     audience: text("audience").$type<ReminderAudience>().notNull(),
     enabled: boolean("enabled").notNull().default(true),
-    /** Also send this reminder to the client by WhatsApp (to the client's phone number). */
+    /** Unused since WhatsApp became a manual wa.me link; the column stays (migrations only add). */
     whatsapp: boolean("whatsapp").notNull().default(false),
     createdAt: createdAt(),
   },

@@ -9,12 +9,15 @@ import { can } from "@/lib/auth/permissions";
 import { projectBilling } from "@/lib/billing/summary";
 import { formatMoney } from "@/lib/money";
 import { projectPageAccess } from "@/lib/projects/page";
+import { invoiceWhatsappLinks } from "@/lib/reminders/whatsapp";
 import { cn } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("billing");
   return { title: t("metaTitle"), robots: { index: false } };
 }
+
+const canWriteBilling = (role: Parameters<typeof can>[0]) => can(role, "billing:write");
 
 export default async function BillingPage({
   params,
@@ -32,8 +35,17 @@ export default async function BillingPage({
     );
 
   const billing = await projectBilling(access.project);
+  const open = new Set(["issued", "sent", "partially_paid", "overdue"]);
+  const whatsapp = canWriteBilling(access.role)
+    ? await invoiceWhatsappLinks(
+        access.project,
+        billing.invoices
+          .filter((i) => open.has(i.status))
+          .map((i) => ({ ...i, currency: billing.currency })),
+      )
+    : { links: new Map<string, string>(), hasPhone: false };
   const { currency, totals } = billing;
-  const canWrite = can(access.role, "billing:write");
+  const canWrite = canWriteBilling(access.role);
   const money = (minor: number) => formatMoney(minor, currency, locale);
   const terms = billing.terms.map((x) => ({
     id: x.id,
@@ -106,7 +118,10 @@ export default async function BillingPage({
             dueDate: i.dueDate,
             total: i.total,
             balance: i.balance,
+            remindersEnabled: i.remindersEnabled,
+            whatsappUrl: whatsapp.links.get(i.id) ?? null,
           }))}
+          hasWhatsapp={whatsapp.hasPhone}
           terms={terms}
           canWrite={canWrite}
         />
