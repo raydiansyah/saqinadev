@@ -1,5 +1,7 @@
 # VPS hosting (harness phase 1) Implementation Plan
 
+> **Note 2026-11-13:** the execution queue named below no longer exists; the scheduler calls reminders and maintenance only.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Saqina runs on the owner's Instabox VPS with Docker Compose and Postgres moved off Neon. The execution queue is picked up every minute, backups go off the machine nightly with a tested restore, and the owner can roll back by tag.

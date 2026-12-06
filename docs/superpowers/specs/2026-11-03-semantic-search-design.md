@@ -1,5 +1,7 @@
 # Semantic search for memory and wiki (phase F)
 
+> **Dropped 2026-11-13:** semantic search was removed in v1 ([ADR 0030](../../adr/0030-v1-billing-focus.md)). Kept for history.
+
 Status: built; updated 2026-11-05 to match the code. Design approved 2026-11-03. Risk lane: Red (migration, provider credentials, access to project data).
 Source plan: the Saqina Memory plan, phase F. PRD items: A8, A19. Related: [ADR 0004](../../adr/0004-project-memory.md), [ADR 0024](../../adr/0024-semantic-search.md).
 

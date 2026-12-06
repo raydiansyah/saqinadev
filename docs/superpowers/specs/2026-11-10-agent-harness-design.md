@@ -1,5 +1,7 @@
 # Agent harness: Saqina mengendalikan agent coding di mesin sendiri
 
+> **Dropped 2026-11-13:** v1 removed agents and executions ([ADR 0030](../../adr/0030-v1-billing-focus.md)). Kept for history only; section 1 (hosting) still applies.
+
 Tanggal: 2026-11-10
 Status: rancangan, menunggu review pemilik. Belum ada kode.
 Risk lane: Red (infrastruktur, eksekusi shell di mesin pemilik, token perangkat, migrasi).

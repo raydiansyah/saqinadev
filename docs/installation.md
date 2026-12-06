@@ -25,7 +25,6 @@ Required: `DATABASE_URL` (a local database, never production), `BETTER_AUTH_SECR
 | `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` | "Continue with Google" |
 | `CRON_SECRET` | The cron routes; without it they refuse every call |
 | `PLATFORM_OWNER_EMAILS` or `OWNER_EMAIL` | Who can open and close white label |
-| `WHATSAPP_PROVIDER` | Which WhatsApp sender delivers reminders (only `console` exists) |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` | Captcha on public forms (production only) |
 
 ## 3. Database and first run

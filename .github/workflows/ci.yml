@@ -82,7 +82,6 @@ jobs:
           NEXT_PUBLIC_SITE_URL: http://localhost:3000
           # Throwaway values: the build only needs them to exist; nothing here is a real secret.
           BETTER_AUTH_SECRET: ci-build-only-secret-0123456789abcdef0123456789
-          SAQINA_ENCRYPTION_KEY: dGVzdC1vbmx5LWtleS1kby1ub3QtdXNlLWFueXdoZXI=
         run: pnpm build
 
       - uses: actions/upload-artifact@v4

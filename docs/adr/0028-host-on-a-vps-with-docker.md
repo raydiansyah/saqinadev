@@ -1,5 +1,7 @@
 # 28. Saqina runs on a VPS with Docker Compose, with a worker that never stops
 
+> **Update 2026-11-13:** v1 removed the execution queue, so the scheduler now calls only the reminders and maintenance routes ([ADR 0030](0030-v1-billing-focus.md)).
+
 Status: proposed (2026-11-10). Risk lane: Red (hosting, database move, scheduling).
 Design: [agent harness spec](../superpowers/specs/2026-11-10-agent-harness-design.md).
 

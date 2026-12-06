@@ -1,5 +1,7 @@
 # 29. Agent harness: runners on the owner's machines run the official CLIs; Saqina orchestrates
 
+> **Superseded by [ADR 0030](0030-v1-billing-focus.md) (2026-11-13).** v1 removed the execution engine and the agent features this decision depends on. Hosting on a VPS (ADR 0028) stays.
+
 Status: proposed (2026-11-10). Risk lane: Red (shell execution on the owner's machines, device tokens,
 agent autonomy). Design: [agent harness spec](../superpowers/specs/2026-11-10-agent-harness-design.md).
 

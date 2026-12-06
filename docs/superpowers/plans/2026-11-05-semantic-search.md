@@ -1,5 +1,7 @@
 # Semantic search (phase F) Implementation Plan
 
+> **Dropped 2026-11-13:** semantic search was removed in v1 ([ADR 0030](../../adr/0030-v1-billing-focus.md)). Kept for history.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** A project that opts in finds memory and wiki text by meaning, with access checked before ranking, and says honestly when semantic search is off, indexing or degraded.
