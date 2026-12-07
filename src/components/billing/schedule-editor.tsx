@@ -159,7 +159,7 @@ export function ScheduleEditor({
       setScheduleAction(slug, {
         value: valueMinor,
         terms: rows.map((r, i) => ({
-          label: r.label.trim(),
+          label: labels[i].trim(),
           ...(inputs[i].percentBp !== null
             ? { percentBp: inputs[i].percentBp }
             : { amount: inputs[i].amount }),
@@ -176,7 +176,16 @@ export function ScheduleEditor({
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">{t("hint")}</p>
 
-      <form className="mt-5 space-y-4" action={() => submit()} aria-describedby={`${id}-check`}>
+      {/* onSubmit, not a form action: React resets a form after an action, which put the type
+          select of a new row back to "Percent" while the form still held a fixed amount. */}
+      <form
+        className="mt-5 space-y-4"
+        onSubmit={(e) => {
+          e.preventDefault();
+          submit();
+        }}
+        aria-describedby={`${id}-check`}
+      >
         <div className="max-w-xs">
           <label htmlFor={`${id}-value`} className="mb-1.5 block text-sm font-medium">
             {t("value", { currency })}
