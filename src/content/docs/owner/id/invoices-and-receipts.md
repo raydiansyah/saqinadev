@@ -9,7 +9,7 @@ Penagihan ada di dalam proyek, di menu **Tagihan**. Satu proyek memuat jadwal pe
 
 ## Membuat invoice
 
-1. Di **Tagihan**, isi nilai proyek lalu bagi menjadi termin pembayaran (persentase atau nominal tetap, dengan tanggal jatuh tempo). Termin yang sudah punya invoice terkunci.
+1. Di **Tagihan**, isi nilai proyek lalu bagi menjadi termin pembayaran (persentase atau nominal tetap, dengan tanggal jatuh tempo). Termin yang sudah punya invoice terkunci. Termin pertama otomatis bernama **Down Payment**, lalu **Termin 1**, **Termin 2**, dan seterusnya; ketik di atas nama untuk mengubahnya. Setelah nilai proyek dan down payment terisi, **Bagi sisanya selama** menawarkan 3, 6, 12, atau 24 bulan. Memilih salah satunya mengisi termin sebanyak itu dengan jumlah yang sama dari sisa tagihan, satu per bulan setelah jatuh tempo down payment (atau setelah hari ini jika belum ada tanggal). Ubah baris mana pun sebelum menyimpan.
 2. Buat draf invoice dari sebuah termin, atau tulis barisnya sendiri dengan deskripsi, jumlah, dan harga. Draf hanya terlihat oleh tim Anda.
 3. Tekan **Terbitkan**. Invoice mendapat nomor seperti `INV-2026-001` dan terlihat oleh klien. Nomor terbit sekali dan tidak dipakai ulang, dan draf belum punya nomor.
 4. Tekan **Tandai terkirim** jika Anda sudah mengirimnya sendiri. Klien juga melihatnya di portal dan menerima email dengan invoice dalam bentuk PDF.
@@ -28,7 +28,7 @@ Mencatat pembayaran langsung menerbitkan kwitansinya, bernomor seperti `KWT-2026
 
 ![Kwitansi dengan jumlah dalam huruf, invoice yang dibayar, dan penerbitnya](/api/docs/assets/owner/invoices-02-receipt.png)
 
-Pakai **Cetak atau simpan sebagai PDF** atau **Unduh PDF** di halaman kwitansi atau invoice.
+Pakai **Cetak atau simpan sebagai PDF** atau **Unduh PDF** di halaman kwitansi atau invoice. Kertasnya putih, jadi logo putih atau sangat pucat dicetak di atas pelat gelap kecil agar tetap terlihat; logo gelap dicetak apa adanya.
 
 Pembayaran yang dicatat sebelum fitur kwitansi ada menampilkan **Terbitkan kwitansi** di riwayat. Tekan sekali untuk membuat kwitansinya, atau tekan **Buat semua kwitansi yang belum ada** di atas riwayat untuk membuat semuanya sekaligus. Tombol yang sama di **Pembayaran** pada dashboard mencakup semua proyek organisasi Anda. Pembayaran yang sudah punya kwitansi dilewati.
 

@@ -38,7 +38,16 @@
       "mismatch": "Terms add up to {total}, the value is {value}.",
       "saveValue": "Save project value",
       "whyDisabled": "The button works once the term total equals the project value.",
-      "needValue": "Enter the project value first."
+      "needValue": "Enter the project value first.",
+      "downPayment": "Down Payment",
+      "termName": "Installment {n}",
+      "splitLabel": "Spread the rest over",
+      "splitPlaceholder": "Choose months",
+      "splitOption": "{n} months",
+      "splitHint": "Pick a number of months to fill the installments after the down payment.",
+      "splitNeedDown": "Set the project value and a down payment first.",
+      "splitDone": "Created {n} monthly installments. Edit any of them before saving.",
+      "splitTooSmall": "The rest is too small to split that many ways."
     },
     "terms": {
       "title": "Ready to invoice",

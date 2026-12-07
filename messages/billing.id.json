@@ -38,7 +38,16 @@
       "mismatch": "Total termin {total}, sedangkan nilai proyek {value}.",
       "saveValue": "Simpan nilai proyek",
       "whyDisabled": "Tombol aktif setelah total termin sama dengan nilai proyek.",
-      "needValue": "Isi nilai proyek dulu."
+      "needValue": "Isi nilai proyek dulu.",
+      "downPayment": "Down Payment",
+      "termName": "Termin {n}",
+      "splitLabel": "Bagi sisanya selama",
+      "splitPlaceholder": "Pilih jumlah bulan",
+      "splitOption": "{n} bulan",
+      "splitHint": "Pilih jumlah bulan untuk mengisi termin setelah down payment.",
+      "splitNeedDown": "Isi nilai proyek dan down payment dulu.",
+      "splitDone": "{n} termin bulanan dibuat. Ubah yang perlu sebelum menyimpan.",
+      "splitTooSmall": "Sisanya terlalu kecil untuk dibagi sebanyak itu."
     },
     "terms": {
       "title": "Siap ditagih",

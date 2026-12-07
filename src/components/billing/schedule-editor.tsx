@@ -6,6 +6,13 @@ import { setScheduleAction } from "@/app/[locale]/(app)/project/[slug]/billing/a
 import { useRun } from "@/components/platform/use-run";
 import { Button } from "@/components/ui/button";
 import { FIELD_CLASS } from "@/components/ui/form";
+import {
+  addMonthsIso,
+  INSTALLMENT_MONTHS,
+  localTodayIso,
+  splitEvenly,
+  termRole,
+} from "@/lib/billing/installments";
 import { resolveTermAmounts } from "@/lib/billing/rules";
 import type { Currency } from "@/lib/domain/business";
 import { formatMoney, formatPercent, fromMinor } from "@/lib/money";
@@ -25,6 +32,8 @@ export interface TermView {
 interface Row {
   key: number;
   label: string;
+  /** True until the person types a name: the name then follows the row's position. */
+  auto: boolean;
   mode: "percent" | "fixed";
   percent: string;
   amount: string;
@@ -61,12 +70,15 @@ export function ScheduleEditor({
   const money = (minor: number) => formatMoney(minor, currency, locale);
 
   const [valueText, setValueText] = useState(value ? String(fromMinor(value, currency)) : "");
+  const [splitNote, setSplitNote] = useState<"done" | "small" | null>(null);
+  const [generated, setGenerated] = useState(0);
   const [rows, setRows] = useState<Row[]>(() =>
     terms
       .filter((x) => x.invoiceId === null)
       .map((x) => ({
         key: nextKey++,
         label: x.label,
+        auto: false,
         mode: x.percentBp != null ? "percent" : "fixed",
         percent: x.percentBp != null ? String(x.percentBp / 100) : "",
         amount: x.percentBp != null ? "" : String(fromMinor(x.amount, currency)),
@@ -74,11 +86,18 @@ export function ScheduleEditor({
       })),
   );
 
+  // The first term is the down payment, the next ones "Installment 1", "Installment 2", ...
+  const autoLabel = (position: number) => {
+    const role = termRole(position);
+    return role.kind === "down" ? t("downPayment") : t("termName", { n: role.number });
+  };
+  const labels = rows.map((r, i) => (r.auto ? autoLabel(locked.length + i) : r.label));
+
   const valueMinor = parseMajor(valueText, currency);
-  const inputs = rows.map((r) =>
+  const inputs = rows.map((r, i) =>
     r.mode === "percent"
-      ? { label: r.label, percentBp: percentToBp(r.percent), amount: null }
-      : { label: r.label, percentBp: null, amount: parseMajor(r.amount, currency) },
+      ? { label: labels[i], percentBp: percentToBp(r.percent), amount: null }
+      : { label: labels[i], percentBp: null, amount: parseMajor(r.amount, currency) },
   );
   const complete = inputs.every((x) => x.percentBp !== null || x.amount !== null);
   const resolved =
@@ -98,6 +117,41 @@ export function ScheduleEditor({
 
   const update = (key: number, patch: Partial<Row>) =>
     setRows((list) => list.map((r) => (r.key === key ? { ...r, ...patch } : r)));
+
+  // Instalments are spread over what is left after the down payment: the first term, whether it
+  // is still a row here or already invoiced.
+  const downIsRow = locked.length === 0 && rows.length > 0;
+  const downAmount = downIsRow ? preview[0] : 0;
+  const remaining =
+    valueMinor !== null && downAmount !== null ? valueMinor - lockedTotal - downAmount : null;
+  const canSplit =
+    canWrite && remaining !== null && remaining > 0 && (downIsRow || locked.length > 0);
+
+  const generate = (months: number) => {
+    if (!canSplit || remaining === null) return;
+    const parts = splitEvenly(remaining, months);
+    if (!parts) {
+      setSplitNote("small");
+      return;
+    }
+    const down = downIsRow ? rows[0] : null;
+    const from =
+      (down?.dueDate && down.dueDate) ||
+      locked.map((x) => x.dueDate).findLast((d) => d) ||
+      localTodayIso();
+    const made: Row[] = parts.map((amount, k) => ({
+      key: nextKey++,
+      label: "",
+      auto: true,
+      mode: "fixed",
+      percent: "",
+      amount: String(fromMinor(amount, currency)),
+      dueDate: addMonthsIso(from, k + 1) ?? "",
+    }));
+    setRows(down ? [down, ...made] : made);
+    setSplitNote("done");
+    setGenerated(months);
+  };
 
   const submit = () => {
     if (valueMinor === null) return;
@@ -186,12 +240,12 @@ export function ScheduleEditor({
                   <td className="py-2 pr-3">
                     <input
                       aria-label={t("label")}
-                      value={r.label}
+                      value={labels[i]}
                       placeholder={t("labelPlaceholder")}
                       maxLength={80}
                       required
                       disabled={!canWrite}
-                      onChange={(e) => update(r.key, { label: e.target.value })}
+                      onChange={(e) => update(r.key, { label: e.target.value, auto: false })}
                       className={cn(FIELD_CLASS, "min-h-10 py-2")}
                     />
                   </td>
@@ -257,7 +311,7 @@ export function ScheduleEditor({
                       <Button
                         size="sm"
                         variant="ghost"
-                        aria-label={`${t("remove")}: ${r.label}`}
+                        aria-label={`${t("remove")}: ${labels[i]}`}
                         onClick={() => setRows((list) => list.filter((x) => x.key !== r.key))}
                       >
                         ×
@@ -271,6 +325,45 @@ export function ScheduleEditor({
         </div>
         {rows.length === 0 && locked.length === 0 ? (
           <p className="text-sm text-muted-foreground">{t("empty")}</p>
+        ) : null}
+
+        {canWrite ? (
+          <div className="max-w-xs">
+            <label htmlFor={`${id}-split`} className="mb-1.5 block text-sm font-medium">
+              {t("splitLabel")}
+            </label>
+            <select
+              id={`${id}-split`}
+              value=""
+              disabled={!canSplit}
+              aria-describedby={`${id}-split-note`}
+              onChange={(e) => {
+                const n = Number(e.target.value);
+                if (n) generate(n);
+              }}
+              className={cn(FIELD_CLASS, "min-h-11 py-2.5")}
+            >
+              <option value="">{t("splitPlaceholder")}</option>
+              {INSTALLMENT_MONTHS.map((n) => (
+                <option key={n} value={n}>
+                  {t("splitOption", { n })}
+                </option>
+              ))}
+            </select>
+            <p
+              id={`${id}-split-note`}
+              aria-live="polite"
+              className="mt-1 text-xs text-muted-foreground"
+            >
+              {splitNote === "done"
+                ? t("splitDone", { n: generated })
+                : splitNote === "small"
+                  ? t("splitTooSmall")
+                  : canSplit
+                    ? t("splitHint")
+                    : t("splitNeedDown")}
+            </p>
+          </div>
         ) : null}
 
         <div id={`${id}-check`} aria-live="polite" className="text-sm">
@@ -296,6 +389,7 @@ export function ScheduleEditor({
                   {
                     key: nextKey++,
                     label: "",
+                    auto: true,
                     mode: "percent",
                     percent: "",
                     amount: "",

@@ -70,7 +70,7 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 
 | # | Requirement | Status |
 |---|---|---|
-| I1 | Payment terms (percent or fixed, with due dates) per project; an invoice drafted from a term takes its amount from the schedule | Built |
+| I1 | Payment terms (percent or fixed, with due dates) per project; an invoice drafted from a term takes its amount from the schedule. The first term is named "Down Payment" and the next ones "Installment 1", "Installment 2" ("Termin n" in Indonesian) until the name is typed over; once the down payment is set, choosing 3, 6, 12 or 24 months fills that many equal monthly installments from the rest, each editable | Built |
 | I2 | Custom invoices with free lines; a draft is internal until issued | Built |
 | I3 | Issuing assigns `INV-YEAR-NNN` per organization and year, atomically, once; a number is never reused | Built |
 | I4 | Payments are recorded by a person; overpaying is refused; a mistaken payment is voided with a reason and stays visible | Built |

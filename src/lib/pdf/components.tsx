@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Document, Image, Page, StyleSheet, Text, View } from "@react-pdf/renderer";
 import type { ReactNode } from "react";
+import { needsDarkPlate } from "./logo-contrast";
 import { type Block, type Inline, parseMarkdown } from "./markdown";
 
 /**
@@ -54,6 +55,14 @@ export const s = StyleSheet.create({
     borderBottomColor: LINE,
   },
   logo: { height: 34, maxWidth: 140, objectFit: "contain" },
+  // A light logo made for a dark screen would vanish on white paper, so it sits on a dark plate.
+  plate: {
+    alignSelf: "flex-start",
+    backgroundColor: "#1c1916",
+    borderRadius: 4,
+    padding: 6,
+    marginBottom: 4,
+  },
   brandName: { fontSize: 15, fontFamily: "Helvetica-Bold" },
   saqinaLine: { flexDirection: "row", alignItems: "center", gap: 6 },
   saqinaMark: { width: 30, height: 30 },
@@ -126,6 +135,18 @@ const spans = (inlines: Inline[]) =>
     </Text>
   ));
 
+/** An image that stays visible on white paper: light ones get a dark plate behind them. */
+function PaperImage({
+  src,
+  size,
+}: {
+  src: { data: Buffer; format: "png" | "jpg" };
+  size: "logo" | "saqinaMark" | "creditMark";
+}) {
+  const image = <Image src={src} style={s[size]} />;
+  return needsDarkPlate(src) ? <View style={s.plate}>{image}</View> : image;
+}
+
 /** The head of every file: the agency's mark and issuer lines, or Saqina's, and the reference. */
 function Head({
   issuer,
@@ -141,12 +162,12 @@ function Head({
   return (
     <View style={s.head}>
       <View>
-        {issuer.brand?.logo ? <Image src={issuer.brand.logo} style={s.logo} /> : null}
+        {issuer.brand?.logo ? <PaperImage src={issuer.brand.logo} size="logo" /> : null}
         {branded ? (
           <Text style={s.brandName}>{issuer.brand?.name ?? ""}</Text>
         ) : (
           <View style={s.saqinaLine}>
-            {mark ? <Image src={{ data: mark, format: "png" }} style={s.saqinaMark} /> : null}
+            {mark ? <PaperImage src={{ data: mark, format: "png" }} size="saqinaMark" /> : null}
             <Text style={s.brandName}>saqinadev</Text>
           </View>
         )}
@@ -162,7 +183,7 @@ function Head({
         {reference ? <Text style={s.ref}>{reference}</Text> : null}
         {branded ? (
           <View style={s.creditLine}>
-            {mark ? <Image src={{ data: mark, format: "png" }} style={s.creditMark} /> : null}
+            {mark ? <PaperImage src={{ data: mark, format: "png" }} size="creditMark" /> : null}
             <Text>{poweredBy}</Text>
           </View>
         ) : null}
