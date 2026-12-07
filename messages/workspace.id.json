@@ -38,7 +38,8 @@
       "meeting_note_confirmed": "{actor} mengonfirmasi catatan rapat “{title}”."
     },
     "viaAssistant": "lewat Saqina",
-    "viaAgent": "lewat agent"
+    "viaAgent": "lewat agent",
+    "unknownEvent": "{actor} melakukan perubahan."
   },
   "documents": {
     "metaTitle": "Dokumen",

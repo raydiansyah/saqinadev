@@ -38,7 +38,8 @@
       "meeting_note_confirmed": "{actor} confirmed the meeting note “{title}”."
     },
     "viaAssistant": "via Saqina",
-    "viaAgent": "via agent"
+    "viaAgent": "via agent",
+    "unknownEvent": "{actor} made a change."
   },
   "documents": {
     "metaTitle": "Documents",

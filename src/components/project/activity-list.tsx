@@ -19,7 +19,9 @@ export async function ActivityList({
 }) {
   const t = await getTranslations("activity");
   // Event sentences take different placeholders per type; pass the full set to each.
-  const sentence = t as unknown as (key: string, values: Record<string, string>) => string;
+  const sentence = t as unknown as ((key: string, values: Record<string, string>) => string) & {
+    has(key: string): boolean;
+  };
   const locale = await getLocale();
   return (
     <ol className={cn("space-y-3", className)}>
@@ -30,7 +32,9 @@ export async function ActivityList({
             ? t("you")
             : item.actorName;
         const meta = item.metadata;
-        const text = sentence(`types.${item.type.replace(".", "_")}`, {
+        // Rows written by features that no longer exist (e.g. agent_failed) get a plain sentence.
+        const key = `types.${item.type.replace(".", "_")}`;
+        const text = sentence(sentence.has(key) ? key : "unknownEvent", {
           actor,
           title: String(meta.title ?? ""),
           number: String(meta.number ?? "").padStart(3, "0"),
