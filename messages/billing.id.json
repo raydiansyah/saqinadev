@@ -12,6 +12,12 @@
       "notSet": "Belum diatur",
       "uninvoiced": "{amount} belum ditagihkan"
     },
+    "tabs": {
+      "label": "Bagian penagihan",
+      "schedule": "Jadwal",
+      "invoices": "Invoice",
+      "history": "Riwayat"
+    },
     "schedule": {
       "title": "Jadwal pembayaran",
       "hint": "Bagi nilai proyek menjadi beberapa termin. Persentase selalu dihitung dari nilai total. Termin yang sudah memiliki invoice dikunci.",

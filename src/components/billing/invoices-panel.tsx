@@ -1,5 +1,6 @@
 "use client";
 
+import { Bell, BellOff, Mail, MessageCircle } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useId, useState } from "react";
 import {
@@ -113,190 +114,184 @@ export function InvoicesPanel({
       {invoices.length === 0 ? (
         <p className="mt-5 text-sm text-muted-foreground">{t("empty")}</p>
       ) : (
-        <div className="relative mt-5 overflow-x-auto">
-          <table className="w-full min-w-[56rem] text-sm">
-            <thead className="text-left text-xs text-muted-foreground">
-              <tr>
-                <th scope="col" className="py-2 pr-3 font-medium">
-                  {t("number")}
-                </th>
-                <th scope="col" className="py-2 pr-3 font-medium">
-                  {t("invoiceTitle")}
-                </th>
-                <th scope="col" className="py-2 pr-3 font-medium">
-                  {t("status")}
-                </th>
-                <th scope="col" className="py-2 pr-3 font-medium">
-                  {t("due")}
-                </th>
-                <th scope="col" className="py-2 pr-3 text-right font-medium">
-                  {t("total")}
-                </th>
-                <th scope="col" className="py-2 pr-3 text-right font-medium">
-                  {t("balance")}
-                </th>
-                <th scope="col" className="py-2 pr-3 font-medium">
-                  {t("reminder")}
-                </th>
-                <th scope="col" className="py-2 text-right font-medium">
-                  {t("actions")}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border">
-              {invoices.map((inv) => (
-                <tr key={inv.id}>
-                  <td className="py-2 pr-3 font-mono text-xs whitespace-nowrap">{name(inv)}</td>
-                  <td className="max-w-56 truncate py-2 pr-3">{inv.title}</td>
-                  <td className="py-2 pr-3">
-                    <StatusChip status={inv.status} />
-                  </td>
-                  <td className="py-2 pr-3 whitespace-nowrap">{formatDay(inv.dueDate, locale)}</td>
-                  <td className="py-2 pr-3 text-right font-mono whitespace-nowrap">
-                    {money(inv.total)}
-                  </td>
-                  <td className="py-2 pr-3 text-right font-mono whitespace-nowrap">
+        <ul className="mt-5 space-y-3">
+          {invoices.map((inv) => (
+            <li key={inv.id} className="rounded-lg border border-border p-4">
+              <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+                <div className="min-w-0">
+                  <p className="font-mono text-xs text-muted-foreground">{name(inv)}</p>
+                  <p className="font-medium break-words">{inv.title}</p>
+                </div>
+                <StatusChip status={inv.status} />
+              </div>
+              <dl className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 text-sm min-[420px]:grid-cols-3">
+                <div>
+                  <dt className="text-xs text-muted-foreground">{t("due")}</dt>
+                  <dd>{formatDay(inv.dueDate, locale)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">{t("total")}</dt>
+                  <dd className="font-mono">{money(inv.total)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted-foreground">{t("balance")}</dt>
+                  <dd className="font-mono">
                     {inv.status === "cancelled" || inv.status === "draft"
                       ? "-"
                       : money(inv.balance)}
-                  </td>
-                  <td className="py-2 pr-3">
-                    {OPEN.includes(inv.status) ? (
-                      <div className="flex flex-wrap items-center gap-1">
-                        {canWrite ? (
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            aria-pressed={inv.remindersEnabled}
-                            title={
-                              inv.remindersEnabled
-                                ? t("remindersDisableFor", { invoice: name(inv) })
-                                : t("remindersEnableFor", { invoice: name(inv) })
-                            }
-                            disabled={pending}
-                            onClick={() => {
-                              setNotice(null);
-                              run(
-                                () =>
-                                  setInvoiceRemindersAction(slug, inv.id, !inv.remindersEnabled),
-                                () => setNotice("switch"),
-                              );
-                            }}
-                          >
-                            {inv.remindersEnabled ? t("remindersOn") : t("remindersEnable")}
-                          </Button>
-                        ) : (
-                          <span className="text-xs text-muted-foreground">
-                            {inv.remindersEnabled ? t("remindersOn") : t("remindersOff")}
-                          </span>
-                        )}
-                        {canWrite ? (
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            disabled={pending}
-                            onClick={() => {
-                              setNotice(null);
-                              // Already sent once or more: say how many times and ask first.
-                              if (inv.remindersSent > 0) {
-                                clear();
-                                setResending(inv);
-                                return;
-                              }
-                              run(
-                                () => remindInvoiceAction(slug, inv.id),
-                                () => setNotice("email"),
-                              );
-                            }}
-                          >
-                            {t("remind")}
-                          </Button>
-                        ) : null}
-                        {inv.remindersSent > 0 ? (
-                          <span className="text-xs text-muted-foreground">
-                            {t("remindSentCount", { count: inv.remindersSent })}
-                          </span>
-                        ) : null}
-                        {canWrite && inv.whatsappUrl ? (
-                          <a
-                            href={inv.whatsappUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            title={t("whatsappFor", { invoice: name(inv) })}
-                            className={buttonVariants({ size: "sm", variant: "ghost" })}
-                          >
-                            {t("whatsapp")}
-                          </a>
-                        ) : canWrite ? (
-                          <span
-                            className="text-xs text-subtle-foreground"
-                            title={hasWhatsapp ? undefined : t("whatsappNoPhoneHint")}
-                          >
-                            {t("whatsappNoPhone")}
-                          </span>
-                        ) : null}
-                      </div>
-                    ) : (
-                      <span className="text-muted-foreground">-</span>
-                    )}
-                  </td>
-                  <td className="py-2">
-                    <div className="flex flex-wrap justify-end gap-1">
-                      {canWrite && inv.status === "draft" ? (
-                        <Button
-                          size="sm"
-                          disabled={pending}
-                          onClick={() => run(() => transitionInvoiceAction(slug, inv.id, "issue"))}
-                        >
-                          {t("issue")}
-                        </Button>
-                      ) : null}
-                      {canWrite && (inv.status === "issued" || inv.status === "overdue") ? (
+                  </dd>
+                </div>
+              </dl>
+
+              <div className="mt-4 grid gap-4 border-t border-border pt-4 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
+                {OPEN.includes(inv.status) ? (
+                  <div>
+                    <p className="mb-2 text-xs font-medium text-muted-foreground">
+                      {t("reminder")}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      {canWrite ? (
                         <Button
                           size="sm"
                           variant="outline"
-                          disabled={pending}
-                          onClick={() => run(() => transitionInvoiceAction(slug, inv.id, "send"))}
-                        >
-                          {t("send")}
-                        </Button>
-                      ) : null}
-                      {canWrite && OPEN.includes(inv.status) ? (
-                        <Button
-                          size="sm"
-                          variant="outline"
-                          onClick={() =>
-                            setPaying({ id: inv.id, label: name(inv), balance: inv.balance })
+                          role="switch"
+                          aria-checked={inv.remindersEnabled}
+                          title={
+                            inv.remindersEnabled
+                              ? t("remindersDisableFor", { invoice: name(inv) })
+                              : t("remindersEnableFor", { invoice: name(inv) })
                           }
-                        >
-                          {t("recordPayment")}
-                        </Button>
-                      ) : null}
-                      <Link
-                        href={`/project/${slug}/billing/invoices/${inv.id}`}
-                        className={buttonVariants({ size: "sm", variant: "ghost" })}
-                      >
-                        {t("view")}
-                      </Link>
-                      {canWrite && inv.status !== "cancelled" && inv.status !== "paid" ? (
-                        <Button
-                          size="sm"
-                          variant="ghost"
+                          disabled={pending}
                           onClick={() => {
-                            clear();
-                            setCancelling(inv);
+                            setNotice(null);
+                            run(
+                              () => setInvoiceRemindersAction(slug, inv.id, !inv.remindersEnabled),
+                              () => setNotice("switch"),
+                            );
                           }}
                         >
-                          {t("cancel")}
+                          {inv.remindersEnabled ? (
+                            <Bell aria-hidden="true" />
+                          ) : (
+                            <BellOff aria-hidden="true" />
+                          )}
+                          {inv.remindersEnabled ? t("remindersOn") : t("remindersEnable")}
+                        </Button>
+                      ) : (
+                        <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                          {inv.remindersEnabled ? (
+                            <Bell aria-hidden="true" className="size-4" />
+                          ) : (
+                            <BellOff aria-hidden="true" className="size-4" />
+                          )}
+                          {inv.remindersEnabled ? t("remindersOn") : t("remindersOff")}
+                        </span>
+                      )}
+                      {canWrite ? (
+                        <Button
+                          size="sm"
+                          variant="outline"
+                          disabled={pending}
+                          onClick={() => {
+                            setNotice(null);
+                            // Already sent once or more: say how many times and ask first.
+                            if (inv.remindersSent > 0) {
+                              clear();
+                              setResending(inv);
+                              return;
+                            }
+                            run(
+                              () => remindInvoiceAction(slug, inv.id),
+                              () => setNotice("email"),
+                            );
+                          }}
+                        >
+                          <Mail aria-hidden="true" />
+                          {t("remind")}
                         </Button>
                       ) : null}
+                      {canWrite && inv.whatsappUrl ? (
+                        <a
+                          href={inv.whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title={t("whatsappFor", { invoice: name(inv) })}
+                          className={buttonVariants({ size: "sm", variant: "outline" })}
+                        >
+                          <MessageCircle aria-hidden="true" />
+                          {t("whatsapp")}
+                        </a>
+                      ) : canWrite ? (
+                        <span
+                          className="text-xs text-subtle-foreground"
+                          title={hasWhatsapp ? undefined : t("whatsappNoPhoneHint")}
+                        >
+                          {t("whatsappNoPhone")}
+                        </span>
+                      ) : null}
+                      {inv.remindersSent > 0 ? (
+                        <span className="rounded-full border border-border px-2 py-0.5 text-xs text-muted-foreground">
+                          {t("remindSentCount", { count: inv.remindersSent })}
+                        </span>
+                      ) : null}
                     </div>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+                  </div>
+                ) : (
+                  <span aria-hidden="true" className="hidden xl:block" />
+                )}
+                <div className="flex flex-wrap gap-2 xl:justify-end">
+                  {canWrite && inv.status === "draft" ? (
+                    <Button
+                      size="sm"
+                      disabled={pending}
+                      onClick={() => run(() => transitionInvoiceAction(slug, inv.id, "issue"))}
+                    >
+                      {t("issue")}
+                    </Button>
+                  ) : null}
+                  {canWrite && OPEN.includes(inv.status) ? (
+                    <Button
+                      size="sm"
+                      onClick={() =>
+                        setPaying({ id: inv.id, label: name(inv), balance: inv.balance })
+                      }
+                    >
+                      {t("recordPayment")}
+                    </Button>
+                  ) : null}
+                  {canWrite && (inv.status === "issued" || inv.status === "overdue") ? (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={pending}
+                      onClick={() => run(() => transitionInvoiceAction(slug, inv.id, "send"))}
+                    >
+                      {t("send")}
+                    </Button>
+                  ) : null}
+                  <Link
+                    href={`/project/${slug}/billing/invoices/${inv.id}`}
+                    className={buttonVariants({ size: "sm", variant: "outline" })}
+                  >
+                    {t("view")}
+                  </Link>
+                  {canWrite && inv.status !== "cancelled" && inv.status !== "paid" ? (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        clear();
+                        setCancelling(inv);
+                      }}
+                    >
+                      {t("cancel")}
+                    </Button>
+                  ) : null}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
       )}
       {!cancelling && !resending ? <BillingError error={error} /> : null}
       {notice && !error ? (

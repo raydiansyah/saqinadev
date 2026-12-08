@@ -12,6 +12,12 @@
       "notSet": "Not set",
       "uninvoiced": "{amount} not invoiced yet"
     },
+    "tabs": {
+      "label": "Billing sections",
+      "schedule": "Schedule",
+      "invoices": "Invoices",
+      "history": "History"
+    },
     "schedule": {
       "title": "Payment schedule",
       "hint": "Split the project value into terms. Percentages always refer to the whole value. Terms that already have an invoice are locked.",

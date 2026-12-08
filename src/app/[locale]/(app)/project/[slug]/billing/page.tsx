@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeading } from "@/components/app/states";
+import { BillingTabs } from "@/components/billing/billing-tabs";
 import { InvoicesPanel } from "@/components/billing/invoices-panel";
 import { LedgerTable } from "@/components/billing/ledger-table";
 import { ScheduleEditor } from "@/components/billing/schedule-editor";
@@ -22,8 +23,10 @@ const canWriteBilling = (role: Parameters<typeof can>[0]) => can(role, "billing:
 
 export default async function BillingPage({
   params,
+  searchParams,
 }: PageProps<"/[locale]/project/[slug]/billing">) {
   const { slug } = await params;
+  const { tab } = await searchParams;
   const access = await projectPageAccess(slug);
   const [t, locale] = await Promise.all([getTranslations("billing"), getLocale()]);
 
@@ -106,35 +109,73 @@ export default async function BillingPage({
             </div>
           ))}
         </dl>
-        <ScheduleEditor
-          // Remount when the stored schedule changes, so the form starts from the saved state.
-          key={`${totals.value}:${terms.map((x) => `${x.id}${x.invoiceId ?? ""}`).join()}`}
-          slug={slug}
-          currency={currency}
-          value={totals.value}
-          terms={terms}
-          canWrite={canWrite}
+        <BillingTabs
+          label={t("tabs.label")}
+          initial={typeof tab === "string" ? tab : "schedule"}
+          tabs={[
+            {
+              id: "schedule",
+              label: t("tabs.schedule"),
+              count: terms.length,
+              content: (
+                <>
+                  <ScheduleEditor
+                    // Remount when the stored schedule changes, so the form starts from the saved state.
+                    key={`${totals.value}:${terms.map((x) => `${x.id}${x.invoiceId ?? ""}`).join()}`}
+                    slug={slug}
+                    currency={currency}
+                    value={totals.value}
+                    terms={terms}
+                    canWrite={canWrite}
+                  />
+                </>
+              ),
+            },
+            {
+              id: "invoices",
+              label: t("tabs.invoices"),
+              count: billing.invoices.length,
+              content: (
+                <>
+                  <InvoicesPanel
+                    slug={slug}
+                    currency={currency}
+                    invoices={billing.invoices.map((i) => ({
+                      id: i.id,
+                      number: i.number,
+                      title: i.title,
+                      status: i.status,
+                      dueDate: i.dueDate,
+                      total: i.total,
+                      balance: i.balance,
+                      remindersEnabled: i.remindersEnabled,
+                      remindersSent: sent.get(i.id) ?? 0,
+                      whatsappUrl: whatsapp.links.get(i.id) ?? null,
+                    }))}
+                    hasWhatsapp={whatsapp.hasPhone}
+                    terms={terms}
+                    canWrite={canWrite}
+                  />
+                </>
+              ),
+            },
+            {
+              id: "history",
+              label: t("tabs.history"),
+              count: billing.ledger.length,
+              content: (
+                <>
+                  <LedgerTable
+                    slug={slug}
+                    currency={currency}
+                    ledger={billing.ledger}
+                    canWrite={canWrite}
+                  />
+                </>
+              ),
+            },
+          ]}
         />
-        <InvoicesPanel
-          slug={slug}
-          currency={currency}
-          invoices={billing.invoices.map((i) => ({
-            id: i.id,
-            number: i.number,
-            title: i.title,
-            status: i.status,
-            dueDate: i.dueDate,
-            total: i.total,
-            balance: i.balance,
-            remindersEnabled: i.remindersEnabled,
-            remindersSent: sent.get(i.id) ?? 0,
-            whatsappUrl: whatsapp.links.get(i.id) ?? null,
-          }))}
-          hasWhatsapp={whatsapp.hasPhone}
-          terms={terms}
-          canWrite={canWrite}
-        />
-        <LedgerTable slug={slug} currency={currency} ledger={billing.ledger} canWrite={canWrite} />
       </div>
     </>
   );

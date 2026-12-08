@@ -5,7 +5,7 @@ order: 1
 updated: 2026-11-12
 ---
 
-Billing lives in the project, under **Billing**. A project holds a payment schedule, its invoices and the history of payments. Every figure on the page is added up from those records.
+Billing lives in the project, under **Billing**. A project holds a payment schedule, its invoices and the history of payments. Every figure on the page is added up from those records. The page has three tabs: **Schedule** (the project value and terms), **Invoices** (invoices, reminders and actions) and **History** (payments and receipts). The tab you chose stays in the address, so a reload opens the same one. On a phone each invoice is a card, and the reminder and action buttons wrap instead of being squeezed into a table.
 
 ## Create an invoice
 

@@ -5,7 +5,7 @@ order: 1
 updated: 2026-11-12
 ---
 
-Penagihan ada di dalam proyek, di menu **Tagihan**. Satu proyek memuat jadwal pembayaran, invoice, dan riwayat pembayarannya. Semua angka di halaman dijumlahkan dari catatan itu.
+Penagihan ada di dalam proyek, di menu **Tagihan**. Satu proyek memuat jadwal pembayaran, invoice, dan riwayat pembayarannya. Semua angka di halaman dijumlahkan dari catatan itu. Halaman ini punya tiga tab: **Jadwal** (nilai proyek dan termin), **Invoice** (invoice, pengingat, dan aksinya), dan **Riwayat** (pembayaran dan kwitansi). Tab yang Anda pilih tersimpan di alamat, jadi muat ulang membuka tab yang sama. Di ponsel setiap invoice tampil sebagai kartu, dan tombol pengingat serta aksinya turun ke baris berikutnya, bukan terjepit di tabel.
 
 ## Membuat invoice
 
