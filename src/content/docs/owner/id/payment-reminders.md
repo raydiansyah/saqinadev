@@ -38,5 +38,5 @@ Di halaman penagihan, invoice yang masih terbuka punya tombol **Ingatkan klien**
 Setiap invoice yang masih terbuka di **Penagihan** punya kolom **Pengingat** dengan tiga kontrol:
 
 - **Aktifkan pengingat** atau **Pengingat aktif**: menyalakan atau mematikan aturan harian untuk invoice itu saja. Invoice baru mulai dengan pengingat aktif. Matikan untuk invoice yang boleh dibayar terlambat oleh klien.
-- **Kirim pengingat (email)**: mengirim pengingat lewat email sekarang, seperti dijelaskan di atas.
+- **Kirim pengingat (email)**: mengirim pengingat lewat email sekarang, seperti dijelaskan di atas. Setelah sebuah invoice pernah diingatkan, muncul tulisan kecil "Terkirim 1×" di samping tombol, dan menekannya lagi lebih dulu menampilkan "Kirim ulang reminder ini?" beserta pengiriman keberapa itu (ke-2, ke-3, dan seterusnya). Konfirmasi untuk mengirim. Invoice yang sama tetap hanya menerima satu pengingat per hari.
 - **WhatsApp**: membuka WhatsApp dengan pesan yang sudah tertulis, lewat tautan `wa.me`. Anda menekan kirim sendiri, jadi tidak ada yang keluar dari Saqina dan tidak ada yang disimpan. Nomor diambil dari data klien dan dibaca dalam bentuk `0812...`, `+62 812...`, dan `62812...`. Tanpa nomor yang bisa dipakai, invoice menampilkan "Tidak ada nomor WhatsApp".

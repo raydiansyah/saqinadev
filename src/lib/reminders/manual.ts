@@ -1,5 +1,5 @@
 import "server-only";
-import { and, eq, inArray, notExists } from "drizzle-orm";
+import { and, count, eq, inArray, notExists, sql } from "drizzle-orm";
 import * as z from "zod";
 import { recordActivity } from "@/lib/activity/service";
 import { recordAudit } from "@/lib/audit/service";
@@ -7,7 +7,7 @@ import type { Actor } from "@/lib/auth/actor";
 import { loadProjectAccess } from "@/lib/auth/permissions";
 import { todayIso } from "@/lib/billing/rules";
 import { db } from "@/lib/db/client";
-import { documentSignatures, documents, invoices } from "@/lib/db/schema";
+import { activities, documentSignatures, documents, invoices } from "@/lib/db/schema";
 import { SIGNABLE_KINDS } from "@/lib/documents/reference";
 import { AppError } from "@/lib/errors";
 import { formatMoney } from "@/lib/money";
@@ -17,14 +17,40 @@ import { parse } from "@/lib/validation";
 const input = z.object({
   entityType: z.enum(["invoice", "document"]),
   entityId: z.uuid(),
+  /** The person saw "already sent N times" and chose to send again. */
+  confirmResend: z.boolean().optional(),
 });
+
+/** How many manual reminders were sent for each of these items (one query, no loop). */
+export async function manualReminderCounts(
+  projectId: string,
+  entityType: "invoice" | "document",
+  entityIds: string[],
+  executor: Pick<typeof db, "select"> = db,
+): Promise<Map<string, number>> {
+  if (entityIds.length === 0) return new Map();
+  const rows = await executor
+    .select({ id: activities.entityId, n: count() })
+    .from(activities)
+    .where(
+      and(
+        eq(activities.projectId, projectId),
+        eq(activities.type, "reminder.sent"),
+        eq(activities.entityType, entityType),
+        inArray(activities.entityId, entityIds),
+        sql`${activities.metadata}->>'manual' = 'true'`,
+      ),
+    )
+    .groupBy(activities.entityId);
+  return new Map(rows.flatMap((r) => (r.id ? [[r.id, r.n] as [string, number]] : [])));
+}
 
 /**
  * A reminder the team sends now (from a button or an approved Saqina proposal). At most one per
- * item per day, and only about something that is actually still open.
+ * item per day, only about something that is still open, and a repeat needs `confirmResend`.
  */
 export async function sendClientReminder(actor: Actor, slug: string, raw: unknown) {
-  const { entityType, entityId } = parse(input, raw);
+  const { entityType, entityId, confirmResend } = parse(input, raw);
   const pending = await db.transaction(async (tx) => {
     const { project } = await loadProjectAccess(actor, { slug }, "project:update", tx);
     let params: Record<string, string>;
@@ -76,6 +102,14 @@ export async function sendClientReminder(actor: Actor, slug: string, raw: unknow
       params = { title: d.title, project: project.name };
       path = `/documents/${d.slug}`;
     }
+    // A second send is a choice, not an accident: the screen asks first and says so here too.
+    const before = (await manualReminderCounts(project.id, entityType, [entityId], tx)).get(
+      entityId,
+    );
+    if (before && !confirmResend)
+      throw new AppError("CONFLICT", "Already reminded before", {
+        confirm: "billing.confirmResend",
+      });
     const recipients = await clientRecipients(tx, project.id);
     if (recipients.length === 0)
       throw new AppError("CONFLICT", "No client portal users", {
@@ -100,7 +134,7 @@ export async function sendClientReminder(actor: Actor, slug: string, raw: unknow
       type: "reminder.sent",
       entityType,
       entityId,
-      metadata: { manual: true, recipients: out.ids.length },
+      metadata: { manual: true, recipients: out.ids.length, nth: (before ?? 0) + 1 },
     });
     return out;
   });

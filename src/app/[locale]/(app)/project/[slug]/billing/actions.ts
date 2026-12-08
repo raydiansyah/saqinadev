@@ -63,12 +63,15 @@ export async function issueReceiptAction(slug: string, paymentId: string) {
 }
 
 /** A reminder to the client now, for one open invoice. At most one per invoice per day. */
-export async function remindInvoiceAction(slug: string, invoiceId: string) {
+export async function remindInvoiceAction(slug: string, invoiceId: string, confirmResend = false) {
   return runAction("invoice.remind", { slug, invoiceId }, async () => {
-    return sendClientReminder(await requireActor(), slug, {
+    const result = await sendClientReminder(await requireActor(), slug, {
       entityType: "invoice",
       entityId: invoiceId,
+      confirmResend,
     });
+    refresh();
+    return result;
   });
 }
 

@@ -9,6 +9,7 @@ import { can } from "@/lib/auth/permissions";
 import { projectBilling } from "@/lib/billing/summary";
 import { formatMoney } from "@/lib/money";
 import { projectPageAccess } from "@/lib/projects/page";
+import { manualReminderCounts } from "@/lib/reminders/manual";
 import { invoiceWhatsappLinks } from "@/lib/reminders/whatsapp";
 import { cn } from "@/lib/utils";
 
@@ -44,6 +45,13 @@ export default async function BillingPage({
           .map((i) => ({ ...i, currency: billing.currency })),
       )
     : { links: new Map<string, string>(), hasPhone: false };
+  const sent = canWriteBilling(access.role)
+    ? await manualReminderCounts(
+        access.project.id,
+        "invoice",
+        billing.invoices.filter((i) => open.has(i.status)).map((i) => i.id),
+      )
+    : new Map<string, number>();
   const { currency, totals } = billing;
   const canWrite = canWriteBilling(access.role);
   const money = (minor: number) => formatMoney(minor, currency, locale);
@@ -119,6 +127,7 @@ export default async function BillingPage({
             total: i.total,
             balance: i.balance,
             remindersEnabled: i.remindersEnabled,
+            remindersSent: sent.get(i.id) ?? 0,
             whatsappUrl: whatsapp.links.get(i.id) ?? null,
           }))}
           hasWhatsapp={whatsapp.hasPhone}

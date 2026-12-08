@@ -17,7 +17,7 @@ import { createPlan, renewPlan, setWarranty } from "@/lib/maintenance/service";
 import { listNotifications } from "@/lib/notifications/service";
 import { loadClientProjectAccess } from "@/lib/portal/access";
 import { clientMaintenance } from "@/lib/portal/engagement-views";
-import { sendClientReminder } from "@/lib/reminders/manual";
+import { manualReminderCounts, sendClientReminder } from "@/lib/reminders/manual";
 import { runReminders } from "@/lib/reminders/service";
 import { createUser, resetDatabase } from "../helpers/db";
 import { project } from "../helpers/project";
@@ -90,11 +90,26 @@ describe("maintenance and reminders", () => {
       "reminder.invoice_overdue",
     );
 
-    // Manual reminder: once per day.
+    // Manual reminder: once per day, and a repeat has to be confirmed.
     await sendClientReminder(owner, slug, { entityType: "invoice", entityId: id });
+    expect((await manualReminderCounts(access.project.id, "invoice", [id])).get(id)).toBe(1);
+    const repeat = await sendClientReminder(owner, slug, {
+      entityType: "invoice",
+      entityId: id,
+    }).catch((e) => e);
+    expect(repeat).toBeInstanceOf(AppError);
+    expect(repeat.fields).toMatchObject({ confirm: "billing.confirmResend" });
+    // Confirmed, it is still one per day: the same-day rule holds.
     expect(
-      await code(sendClientReminder(owner, slug, { entityType: "invoice", entityId: id })),
+      await code(
+        sendClientReminder(owner, slug, {
+          entityType: "invoice",
+          entityId: id,
+          confirmResend: true,
+        }),
+      ),
     ).toBe("CONFLICT");
+    expect((await manualReminderCounts(access.project.id, "invoice", [id])).get(id)).toBe(1);
     expect(await db.select().from(notifications)).not.toHaveLength(0);
   });
 

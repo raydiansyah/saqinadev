@@ -60,7 +60,7 @@ in the [runbook](runbook.md). Apply migrations before promoting a deployment, an
 
 | Symptom | Cause |
 |---|---|
-| Invoice or receipt mail never arrives | `RESEND_API_KEY` or `EMAIL_FROM` is missing; check the server console |
+| Invoice, receipt, reminder or password-reset mail never arrives | `RESEND_API_KEY` or `EMAIL_FROM` is missing in the running container, or the container was not restarted after they were set (environment is read at start). Check the log for `email.send_failed` (Resend says why, for example the domain of `EMAIL_FROM` is not the verified one) or `email.console_in_production` (the variables are not set) |
 | A PDF download answers 404 | The record is not visible to the signed-in person (a draft invoice, a voided receipt, another organization's file) |
 | The brand does not show on the portal | White label is closed for the organization, or the client has accounts in two organizations |
 | WhatsApp reminders show `skipped` | No provider is connected, or the client has no valid phone number |

@@ -38,5 +38,5 @@ On the billing page, an open invoice has a **Remind client** button. An agreemen
 Each open invoice in **Billing** has a **Reminder** column with three controls:
 
 - **Enable reminder** or **Reminders on**: switches the daily rules on or off for that invoice only. New invoices start with reminders on. Turn it off for an invoice the client agreed to pay late.
-- **Send reminder (email)**: sends the reminder by email now, as described above.
+- **Send reminder (email)**: sends the reminder by email now, as described above. Once an invoice has had a reminder, a small "Sent 1×" appears next to the button, and pressing it again first asks "Send this reminder again?" and says which send this would be (the 2nd, the 3rd, and so on). Confirm to send. The same invoice still takes only one reminder per day.
 - **WhatsApp**: opens WhatsApp with the message already written, through a `wa.me` link. You press send yourself, so nothing goes out from Saqina and nothing is stored. The number comes from the client's record and is read in the forms `0812...`, `+62 812...` and `62812...`. Without a usable number the invoice shows "No WhatsApp number".

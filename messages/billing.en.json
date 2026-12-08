@@ -76,6 +76,10 @@
       "recordPayment": "Record payment",
       "view": "View",
       "remind": "Send reminder (email)",
+      "remindSentCount": "Sent {count}×",
+      "resendTitle": "Send this reminder again?",
+      "resendBody": "You already sent this reminder {count, plural, one {# time} other {# times}}. This will be the {next, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} time the client gets it.",
+      "resendConfirm": "Send again (#{next})",
       "reminded": "Reminder emailed to the client.",
       "reminder": "Reminder",
       "remindersOn": "Automatic reminders on",
@@ -178,7 +182,8 @@
       "alreadyVoid": "This payment is already void.",
       "currencyLocked": "The currency cannot change once the project has invoices.",
       "noRecipients": "The client has no portal user to remind.",
-      "remindedToday": "The client was already reminded about this today."
+      "remindedToday": "The client was already reminded about this today.",
+      "confirmResend": "This reminder was already sent. Confirm to send it again."
     },
     "detail": {
       "metaTitle": "Invoice",

@@ -31,6 +31,8 @@ export interface InvoiceView {
   balance: number;
   /** Automatic reminders for this invoice. */
   remindersEnabled: boolean;
+  /** How many reminder emails the team has already sent for this invoice. */
+  remindersSent: number;
   /** `wa.me` link with the reminder written, or null without a usable client number. */
   whatsappUrl: string | null;
 }
@@ -62,6 +64,7 @@ export function InvoicesPanel({
   const errorText = useBillingErrorText(error);
   const [cancelling, setCancelling] = useState<InvoiceView | null>(null);
   const [paying, setPaying] = useState<PayTarget | null>(null);
+  const [resending, setResending] = useState<InvoiceView | null>(null);
   const [notice, setNotice] = useState<"email" | "switch" | null>(null);
   const money = (minor: number) => formatMoney(minor, currency, locale);
   const ready = terms.filter((x) => x.invoiceId === null);
@@ -194,6 +197,12 @@ export function InvoicesPanel({
                             disabled={pending}
                             onClick={() => {
                               setNotice(null);
+                              // Already sent once or more: say how many times and ask first.
+                              if (inv.remindersSent > 0) {
+                                clear();
+                                setResending(inv);
+                                return;
+                              }
                               run(
                                 () => remindInvoiceAction(slug, inv.id),
                                 () => setNotice("email"),
@@ -202,6 +211,11 @@ export function InvoicesPanel({
                           >
                             {t("remind")}
                           </Button>
+                        ) : null}
+                        {inv.remindersSent > 0 ? (
+                          <span className="text-xs text-muted-foreground">
+                            {t("remindSentCount", { count: inv.remindersSent })}
+                          </span>
                         ) : null}
                         {canWrite && inv.whatsappUrl ? (
                           <a
@@ -284,7 +298,7 @@ export function InvoicesPanel({
           </table>
         </div>
       )}
-      {!cancelling ? <BillingError error={error} /> : null}
+      {!cancelling && !resending ? <BillingError error={error} /> : null}
       {notice && !error ? (
         <p role="status" className="mt-3 text-sm text-success">
           {notice === "email" ? t("reminded") : t("remindersSaved")}
@@ -314,6 +328,38 @@ export function InvoicesPanel({
           run(
             () => transitionInvoiceAction(slug, target.id, "cancel"),
             () => setCancelling(null),
+          );
+        }}
+      />
+      <ConfirmDialog
+        open={resending !== null}
+        title={t("resendTitle")}
+        body={
+          resending ? (
+            <>
+              <p className="font-mono text-foreground">{`${name(resending)} · ${resending.title}`}</p>
+              <p className="mt-2">
+                {t("resendBody", {
+                  count: resending.remindersSent,
+                  next: resending.remindersSent + 1,
+                })}
+              </p>
+            </>
+          ) : null
+        }
+        confirmLabel={t("resendConfirm", { next: (resending?.remindersSent ?? 0) + 1 })}
+        pending={pending}
+        error={errorText}
+        onClose={() => setResending(null)}
+        onConfirm={() => {
+          const target = resending;
+          if (!target) return;
+          run(
+            () => remindInvoiceAction(slug, target.id, true),
+            () => {
+              setResending(null);
+              setNotice("email");
+            },
           );
         }}
       />

@@ -76,6 +76,10 @@
       "recordPayment": "Catat pembayaran",
       "view": "Lihat",
       "remind": "Kirim reminder (email)",
+      "remindSentCount": "Terkirim {count}×",
+      "resendTitle": "Kirim ulang reminder ini?",
+      "resendBody": "Anda sudah mengirim reminder ini {count} kali. Ini akan menjadi pengiriman ke-{next} yang diterima klien.",
+      "resendConfirm": "Kirim ulang (ke-{next})",
       "reminded": "Reminder dikirim ke email klien.",
       "reminder": "Reminder",
       "remindersOn": "Reminder otomatis aktif",
@@ -178,7 +182,8 @@
       "alreadyVoid": "Pembayaran ini sudah dibatalkan.",
       "currencyLocked": "Mata uang tidak bisa diubah setelah proyek memiliki invoice.",
       "noRecipients": "Klien belum punya pengguna portal untuk diingatkan.",
-      "remindedToday": "Klien sudah diingatkan tentang ini hari ini."
+      "remindedToday": "Klien sudah diingatkan tentang ini hari ini.",
+      "confirmResend": "Reminder ini sudah pernah dikirim. Konfirmasi untuk mengirim ulang."
     },
     "detail": {
       "metaTitle": "Invoice",
