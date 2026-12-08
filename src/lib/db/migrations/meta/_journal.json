@@ -330,6 +330,13 @@
       "when": 1796557335634,
       "tag": "0046_invoice_reminders_switch",
       "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1796716140201,
+      "tag": "0047_drop_github_imported_documents",
+      "breakpoints": true
     }
   ]
 }

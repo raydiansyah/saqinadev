@@ -260,7 +260,7 @@ v1 removed the AI, Studio, agents, memory and planning features and their tables
 ([ADR 0030](adr/0030-v1-billing-focus.md)). Migration `0045_drop_removed_features.sql` drops them, along
 with the document sync trigger that would otherwise break every document write. The owner decided the
 data of those features does not need to be kept or migrated. Apply `0045` to production like any other
-migration, after `0042` to `0044`:
+migration, after `0042` to `0044`. Migration `0047` removes the documents the old GitHub import left in projects (titled "<file> (GitHub)", slug `repo-...`) with their versions, signatures and activity lines; a PRD or agreement is never touched. Run:
 
 ```bash
 pnpm db:migrate:neon --backup
