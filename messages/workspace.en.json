@@ -4,7 +4,12 @@
     "title": "Activity",
     "description": "Meaningful changes to this project: who changed what, and when.",
     "empty": "Changes to invoices, payments, receipts, documents and the client portal will appear here.",
-    "older": "Older activity",
+    "loadMore": "Load more",
+    "loading": "Loading",
+    "loadError": "Could not load more. Try again.",
+    "showMore": "Show {count} more",
+    "showLess": "Show less",
+    "end": "That is everything.",
     "you": "You",
     "system": "Saqina Dev",
     "types": {

@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { signOutAction } from "@/app/[locale]/(app)/actions";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { Link, usePathname } from "@/i18n/navigation";
 
 /** Disclosure menu (no ARIA menu role: it holds a link and a form, not menu items). */
@@ -10,11 +11,15 @@ export function UserMenu({
   name,
   email,
   role,
+  settingsHref = "/dashboard/settings",
+  settingsLabel = "settings",
 }: {
   name: string;
   email: string;
-  /** Platform role: owners manage the platform, everyone else is a user. */
-  role: "owner" | "user";
+  /** Platform role: owners manage the platform, clients use the portal, everyone else is a user. */
+  role: "owner" | "user" | "client";
+  settingsHref?: string;
+  settingsLabel?: "settings" | "profile";
 }) {
   const t = useTranslations("app.user");
   const locale = useLocale();
@@ -64,15 +69,19 @@ export function UserMenu({
             }
           >
             <span className="sr-only">{t("role")}: </span>
-            {t(role === "owner" ? "roleOwner" : "roleUser")}
+            {t(role === "owner" ? "roleOwner" : role === "client" ? "roleClient" : "roleUser")}
           </p>
         </div>
         <Link
-          href="/dashboard/settings"
+          href={settingsHref}
           className="mt-1 flex min-h-11 items-center rounded-md px-3 text-sm hover:bg-surface-raised"
         >
-          {t("settings")}
+          {t(settingsLabel)}
         </Link>
+        <div className="flex items-center justify-between gap-3 px-3">
+          <span className="text-sm text-muted-foreground">{t("language")}</span>
+          <LanguageSwitcher />
+        </div>
         <form action={signOutAction}>
           <input type="hidden" name="locale" value={locale} />
           <button

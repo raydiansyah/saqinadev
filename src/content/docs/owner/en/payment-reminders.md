@@ -2,7 +2,7 @@
 title: Payment and signature reminders
 description: Set when Saqina reminds you and your client about unpaid invoices, agreements waiting for a signature and maintenance renewals.
 order: 3
-updated: 2026-11-12
+updated: 2026-12-08
 ---
 
 Reminders run once a day and need nothing from you after the rules are set. Open **Reminders** in the dashboard.
@@ -17,6 +17,14 @@ Each rule says how many days before or after a date it fires and who gets it.
 - Invoice overdue: after the due date, for example 1 and 7 days after.
 - Agreement waiting for a signature: after the team approved a shared agreement and the client has not signed, for example 3 and 7 days after.
 - Maintenance renewal: before a maintenance plan ends.
+
+```mermaid
+flowchart LR
+  A[Daily job] --> B{Rule matches?}
+  B -- no --> C[Nothing sent]
+  B -- yes --> D[Notification in Saqina]
+  D --> E[Email, if a provider is set up]
+```
 
 Each rule goes to the team, the client or both. A client only receives reminders while the portal is open for the project. Switch a rule off to stop it. If the job was down for a week, it sends the latest rule that applies, not one message per missed day. The same reminder is never sent twice for the same item.
 

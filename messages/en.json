@@ -20,6 +20,7 @@
       "legal": "Legal",
       "phase": "Early access"
     },
+    "backToTop": "Back to top",
     "language": {
       "label": "Language",
       "en": "English",
@@ -59,7 +60,13 @@
     },
     "empty": "There are no guides yet.",
     "all": "All guides",
-    "updated": "Last checked"
+    "updated": "Last checked",
+    "view": "How to read this guide",
+    "preview": "Preview",
+    "code": "Code",
+    "diagram": "Diagram",
+    "diagramLoading": "Drawing the diagram",
+    "diagramError": "This diagram could not be drawn. Its source:"
   },
   "legal": {
     "draftTitle": "Draft for legal review",

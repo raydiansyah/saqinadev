@@ -15,7 +15,7 @@ Sign in with the account you created from the invitation. The first page is the 
 
 - **Needs your attention** lists agreements waiting for your signature and invoices past their due date.
 - Each project card shows what is still unpaid.
-- The menu at the top has **Dashboard**, **Projects**, **Guides** (this page) and **Profile**. The **EN** and **ID** buttons switch the language, and **Profile** has a language drop-down that also sets the language of the emails we send you. If your team set up its own brand, you see its name and colour here instead of Saqina's.
+- The menu at the top has **Dashboard**, **Projects**, **Guides** (this page) and **Profile**. Your initials at the top right open a menu with **Profile**, the language (**EN** or **ID**) and **Sign out**. **Profile** also has a language drop-down that sets the language of the emails we send you. If your team set up its own brand, you see its name and colour here instead of Saqina's.
 
 ## Invoices
 

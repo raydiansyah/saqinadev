@@ -146,7 +146,9 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 | # | Requirement | Status |
 |---|---|---|
 | O1 | English and Indonesian for every screen, error and email | Built |
-| O2 | Signed-in user guides, split into owner and client | Built (screenshots to be refreshed) |
+| O2 | Signed-in user guides, split into owner and client; guides open as a preview (Markdown with Mermaid diagrams) or as the Markdown source | Built (screenshots to be refreshed) |
+| O2a | Language (EN/ID), settings and sign out live in the account menu, for staff and clients alike; a back-to-top button appears after scrolling | Built |
+| O2b | Activity feeds group events by day, fold busy days and load more on request | Built |
 | O3 | Every failure shows a reference code (`REQ-XXXX`) that is also in the log | Built |
 | O4 | Audit log for sensitive changes; no secrets or personal data in logs | Built |
 | O5 | Health endpoint, two cron jobs (reminders, housekeeping), post-deploy smoke test | Built |

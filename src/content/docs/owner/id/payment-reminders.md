@@ -2,7 +2,7 @@
 title: Pengingat pembayaran dan tanda tangan
 description: Atur kapan Saqina mengingatkan Anda dan klien tentang invoice yang belum dibayar, perjanjian yang menunggu tanda tangan, dan perpanjangan pemeliharaan.
 order: 3
-updated: 2026-11-12
+updated: 2026-12-08
 ---
 
 Pengingat berjalan sekali sehari dan tidak butuh tindakan setelah aturannya diatur. Buka **Pengingat** di dashboard.
@@ -17,6 +17,14 @@ Setiap aturan menyebut berapa hari sebelum atau sesudah suatu tanggal ia berjala
 - Invoice lewat jatuh tempo: sesudah tanggal jatuh tempo, misalnya 1 dan 7 hari sesudahnya.
 - Perjanjian menunggu tanda tangan: setelah tim menyetujui perjanjian yang dibagikan dan klien belum menandatangani, misalnya 3 dan 7 hari sesudahnya.
 - Perpanjangan pemeliharaan: sebelum paket pemeliharaan berakhir.
+
+```mermaid
+flowchart LR
+  A[Tugas harian] --> B{Aturan cocok?}
+  B -- tidak --> C[Tidak ada yang dikirim]
+  B -- ya --> D[Notifikasi di Saqina]
+  D --> E[Email, jika penyedia email aktif]
+```
 
 Setiap aturan dikirim ke tim, klien, atau keduanya. Klien hanya menerima pengingat selama portal terbuka untuk proyek itu. Matikan aturan untuk menghentikannya. Jika tugas harian sempat mati seminggu, yang terkirim adalah aturan terakhir yang berlaku, bukan satu pesan per hari yang terlewat. Pengingat yang sama tidak pernah dikirim dua kali untuk item yang sama.
 

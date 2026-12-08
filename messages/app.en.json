@@ -23,7 +23,10 @@
       "role": "Account type",
       "roleOwner": "Owner",
       "roleUser": "User",
+      "roleClient": "Client",
       "settings": "Account settings",
+      "profile": "Profile",
+      "language": "Language",
       "signOut": "Sign out"
     },
     "nav": {

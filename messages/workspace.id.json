@@ -4,7 +4,12 @@
     "title": "Aktivitas",
     "description": "Perubahan penting pada proyek ini: siapa mengubah apa, dan kapan.",
     "empty": "Perubahan pada invoice, pembayaran, kwitansi, dokumen, dan portal klien tampil di sini.",
-    "older": "Aktivitas sebelumnya",
+    "loadMore": "Muat lebih banyak",
+    "loading": "Memuat",
+    "loadError": "Gagal memuat lagi. Coba sekali lagi.",
+    "showMore": "Tampilkan {count} lagi",
+    "showLess": "Ringkas",
+    "end": "Sudah semuanya.",
     "you": "Anda",
     "system": "Saqina Dev",
     "types": {

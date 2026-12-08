@@ -23,7 +23,10 @@
       "role": "Jenis akun",
       "roleOwner": "Owner",
       "roleUser": "User",
+      "roleClient": "Klien",
       "settings": "Pengaturan akun",
+      "profile": "Profil",
+      "language": "Bahasa",
       "signOut": "Keluar"
     },
     "nav": {

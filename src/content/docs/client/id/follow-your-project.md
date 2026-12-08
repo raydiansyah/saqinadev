@@ -15,7 +15,7 @@ Masuk dengan akun yang Anda buat dari undangan. Halaman pertama adalah **Dashboa
 
 - **Perlu perhatian Anda** memuat perjanjian yang menunggu tanda tangan dan invoice yang melewati jatuh tempo.
 - Setiap kartu proyek menunjukkan jumlah yang masih belum dibayar.
-- Menu di atas berisi **Dashboard**, **Proyek**, **Panduan** (halaman ini), dan **Profil**. Tombol **EN** dan **ID** mengganti bahasa, dan **Profil** punya menu bahasa yang juga menentukan bahasa email yang kami kirim kepada Anda. Jika tim Anda memasang brand sendiri, yang tampil di sini adalah nama dan warnanya, bukan Saqina.
+- Menu di atas berisi **Dashboard**, **Proyek**, **Panduan** (halaman ini), dan **Profil**. Inisial Anda di kanan atas membuka menu berisi **Profil**, bahasa (**EN** atau **ID**), dan **Keluar**. **Profil** juga punya menu bahasa yang menentukan bahasa email yang kami kirim kepada Anda. Jika tim Anda memasang brand sendiri, yang tampil di sini adalah nama dan warnanya, bukan Saqina.
 
 ## Invoice
 

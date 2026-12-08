@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import { BackToTop } from "@/components/layout/back-to-top";
 import { getSiteContent } from "@/content/site";
 import { pageMetadata } from "@/i18n/metadata";
 import { routing } from "@/i18n/routing";
@@ -53,7 +54,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
         >
           {t("skipToContent")}
         </a>
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+          <BackToTop />
+        </NextIntlClientProvider>
       </body>
     </html>
   );

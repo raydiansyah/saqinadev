@@ -20,6 +20,7 @@
       "legal": "Legal",
       "phase": "Akses awal"
     },
+    "backToTop": "Kembali ke atas",
     "language": {
       "label": "Bahasa",
       "en": "English",
@@ -59,7 +60,13 @@
     },
     "empty": "Belum ada panduan.",
     "all": "Semua panduan",
-    "updated": "Terakhir diperiksa"
+    "updated": "Terakhir diperiksa",
+    "view": "Cara membaca panduan ini",
+    "preview": "Pratinjau",
+    "code": "Kode",
+    "diagram": "Diagram",
+    "diagramLoading": "Menggambar diagram",
+    "diagramError": "Diagram ini tidak bisa digambar. Isinya:"
   },
   "legal": {
     "draftTitle": "Draf untuk ditinjau secara hukum",

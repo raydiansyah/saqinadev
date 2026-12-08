@@ -103,12 +103,28 @@ export interface UserActivityView extends ActivityView {
   projectName: string;
 }
 
-/** Latest events across every project the user is a member of. */
+export type ActivityCursor = { createdAt: Date; id: string };
+
+/** A cursor travels as "<iso timestamp>_<uuid>". */
+export const formatActivityCursor = (c: ActivityCursor) => `${c.createdAt.toISOString()}_${c.id}`;
+
+/** Anything malformed means "start from the newest page". */
+export function parseActivityCursor(value: unknown): ActivityCursor | undefined {
+  if (typeof value !== "string") return undefined;
+  const [time, id] = value.split("_");
+  const createdAt = new Date(time ?? "");
+  if (Number.isNaN(createdAt.getTime()) || !/^[0-9a-f-]{36}$/i.test(id ?? "")) return undefined;
+  return { createdAt, id: id as string };
+}
+
+/** Newest events across every project the user is a member of, keyset-paginated like `listActivity`. */
 export async function listRecentActivityForUser(
   userId: string,
-  limit = 30,
-): Promise<UserActivityView[]> {
-  return db
+  options: { before?: ActivityCursor; limit?: number } = {},
+): Promise<{ items: UserActivityView[]; next: ActivityCursor | null }> {
+  const limit = options.limit ?? ACTIVITY_PAGE_SIZE;
+  const { before } = options;
+  const rows = await db
     .select({
       id: activities.id,
       type: activities.type,
@@ -127,6 +143,20 @@ export async function listRecentActivityForUser(
       and(eq(projectMembers.projectId, projects.id), eq(projectMembers.userId, userId)),
     )
     .leftJoin(users, eq(users.id, activities.actorId))
-    .orderBy(desc(activities.createdAt))
-    .limit(limit);
+    .where(
+      before
+        ? or(
+            lt(activities.createdAt, before.createdAt),
+            and(eq(activities.createdAt, before.createdAt), lt(activities.id, before.id)),
+          )
+        : undefined,
+    )
+    .orderBy(desc(activities.createdAt), desc(activities.id))
+    .limit(limit + 1);
+  const items = rows.slice(0, limit);
+  const last = items.at(-1);
+  return {
+    items,
+    next: rows.length > limit && last ? { createdAt: last.createdAt, id: last.id } : null,
+  };
 }
