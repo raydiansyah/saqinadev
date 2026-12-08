@@ -132,6 +132,7 @@ async function candidates(organizationId: string): Promise<Candidate[]> {
     ...inv.flatMap(({ i, slug, name }) => {
       const params = {
         number: i.number ?? "",
+        title: i.title,
         amount: formatMoney(i.total - i.amountPaid, i.currency),
         due: i.dueDate ?? "",
         project: name,

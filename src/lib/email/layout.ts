@@ -28,7 +28,12 @@ export interface EmailContent {
   greeting?: Copy;
   body: { en: string[]; id: string[] };
   /** Label / value rows, e.g. the project name and invoice amount. */
-  details?: { label: Copy | string; value: string }[];
+  details?: {
+    label: Copy | string;
+    value: string;
+    /** "strong" sets the value larger (an amount); "alert" colours it (an overdue status). */
+    emphasis?: "strong" | "alert";
+  }[];
   buttons?: EmailButton[];
   footnote?: Copy;
 }
@@ -42,6 +47,7 @@ const COLORS = {
   muted: "#6B645E",
   brand: "#FF6A55",
   onBrand: "#2B0D08",
+  alert: "#B42318",
 } as const;
 
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
@@ -116,7 +122,7 @@ export function renderEmail(
   const detailRows = (content.details ?? [])
     .map((d) => {
       const label = pick(d.label, lang);
-      const value = `font-size:14px;font-weight:600;color:${COLORS.text};vertical-align:top;`;
+      const value = `font-size:${d.emphasis === "strong" ? 17 : 14}px;font-weight:${d.emphasis ? 700 : 600};color:${d.emphasis === "alert" ? COLORS.alert : COLORS.text};vertical-align:top;`;
       // A row without a label (free-form event details) uses the full width.
       return label
         ? `<tr><td style="padding:6px 0;font-size:13px;color:${COLORS.muted};width:38%;vertical-align:top;">${esc(label)}</td><td style="padding:6px 0;${value}">${esc(d.value)}</td></tr>`

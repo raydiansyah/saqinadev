@@ -137,6 +137,151 @@ export const EVENT_TITLES: Record<string, Copy> = {
 };
 const FALLBACK_TITLE: Copy = { en: "Project update", id: "Pembaruan project" };
 
+const INVOICE_REMINDERS = new Set(["reminder.invoice_due", "reminder.invoice_overdue"]);
+const MANUAL_INVOICE_REMINDER = "client.reminder.invoice";
+
+const day = (iso: string, locale: Locale) => {
+  const date = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(date.getTime())
+    ? iso
+    : new Intl.DateTimeFormat(locale === "id" ? "id-ID" : "en-GB", {
+        dateStyle: "long",
+        timeZone: "UTC",
+      }).format(date);
+};
+
+/** Whole days from `now` to the due date: negative once it has passed. */
+const daysUntil = (iso: string, now: Date) => {
+  const due = Date.parse(`${iso}T00:00:00Z`);
+  const today = Date.parse(`${now.toISOString().slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(due) ? null : Math.round((due - today) / 86_400_000);
+};
+
+/**
+ * Mail about an unpaid invoice, in plain words: what is open, for which project, when it was due,
+ * then the facts in a labelled table. The client is addressed directly; the team (whose link goes
+ * to the billing page) gets the same facts worded about the client.
+ */
+function invoiceReminderEmail(
+  type: string,
+  p: Record<string, string>,
+  href: string | null,
+  locale: Locale,
+  brand: EmailBrand | null,
+  now: Date,
+): Rendered | null {
+  if (!INVOICE_REMINDERS.has(type) && type !== MANUAL_INVOICE_REMINDER) return null;
+  const left = p.due ? daysUntil(p.due, now) : null;
+  const overdue =
+    type === "reminder.invoice_overdue" ||
+    (type === MANUAL_INVOICE_REMINDER && left !== null && left < 0);
+  const toClient = href?.startsWith("/portal/") ?? false;
+  const name = p.title || p.number || "";
+  const project = p.project ?? "";
+  const date = p.due ? day(p.due, locale) : "";
+  const sender = brand?.name ?? "Saqina Dev";
+  const base = siteBase();
+
+  const title: Copy = overdue
+    ? toClient
+      ? { en: "Payment reminder: overdue", id: "Reminder jatuh tempo pembayaran" }
+      : { en: "Invoice overdue", id: "Tagihan lewat jatuh tempo" }
+    : toClient
+      ? { en: "Payment reminder", id: "Reminder pembayaran" }
+      : { en: "Invoice due soon", id: "Tagihan segera jatuh tempo" };
+
+  const when = {
+    en: date ? (overdue ? ` that passed its due date on ${date}` : `, due on ${date}`) : "",
+    id: date
+      ? overdue
+        ? ` yang telah melewati jatuh tempo pada ${date}`
+        : ` yang jatuh tempo pada ${date}`
+      : "",
+  };
+  const lines: Copy = toClient
+    ? overdue
+      ? {
+          en: `You have an open invoice "${name}" for the project "${project}"${when.en}. Please pay it as soon as you can and let us know once it is done. Thank you.`,
+          id: `Anda memiliki tagihan berjalan "${name}" untuk project "${project}"${when.id}. Mohon segera lakukan pembayaran dan konfirmasi ke kami. Terima kasih.`,
+        }
+      : {
+          en: `You have an open invoice "${name}" for the project "${project}"${when.en}. Please pay before then and let us know once it is done. Thank you.`,
+          id: `Anda memiliki tagihan berjalan "${name}" untuk project "${project}"${when.id}. Mohon lakukan pembayaran sebelum tanggal itu, lalu konfirmasi ke kami. Terima kasih.`,
+        }
+    : overdue
+      ? {
+          en: `The invoice "${name}" for the project "${project}"${when.en} and is still unpaid. Follow up with the client, or record the payment if it has arrived.`,
+          id: `Tagihan "${name}" untuk project "${project}"${when.id} dan belum lunas. Hubungi klien, atau catat pembayarannya jika sudah masuk.`,
+        }
+      : {
+          en: `The invoice "${name}" for the project "${project}"${when.en} and is still unpaid.`,
+          id: `Tagihan "${name}" untuk project "${project}"${when.id} dan belum lunas.`,
+        };
+
+  const status: Copy | null =
+    left === null
+      ? null
+      : left < 0
+        ? {
+            en: `${-left} ${-left === 1 ? "day" : "days"} overdue`,
+            id: `Terlambat ${-left} hari`,
+          }
+        : left === 0
+          ? { en: "Due today", id: "Jatuh tempo hari ini" }
+          : {
+              en: `Due in ${left} ${left === 1 ? "day" : "days"}`,
+              id: `Jatuh tempo ${left} hari lagi`,
+            };
+
+  const row = (label: Copy, value: string | undefined, emphasis?: "strong" | "alert") =>
+    value ? [{ label, value, ...(emphasis ? { emphasis } : {}) }] : [];
+  const details = [
+    ...row({ en: "Invoice", id: "Invoice" }, p.number),
+    ...row({ en: "Description", id: "Tagihan" }, p.title),
+    ...row({ en: "Project", id: "Project" }, project),
+    ...row({ en: "Due date", id: "Jatuh tempo" }, date),
+    ...(status
+      ? row({ en: "Status", id: "Status" }, status[locale], overdue ? "alert" : undefined)
+      : []),
+    ...row({ en: "Amount due", id: "Sisa tagihan" }, p.amount, "strong"),
+  ];
+
+  const subject: Copy = {
+    en: `${sender}: ${title.en}${p.number ? ` ${p.number}` : ""}`,
+    id: `${sender}: ${title.id}${p.number ? ` ${p.number}` : ""}`,
+  };
+  return build(
+    subject,
+    {
+      preheader: {
+        en: [p.number, p.amount, date && `due ${date}`].filter(Boolean).join(", "),
+        id: [p.number, p.amount, date && `jatuh tempo ${date}`].filter(Boolean).join(", "),
+      },
+      title,
+      body: { en: [lines.en], id: [lines.id] },
+      details,
+      buttons: [
+        {
+          label: toClient
+            ? { en: "View invoice", id: "Lihat invoice" }
+            : { en: "Open billing", id: "Buka tagihan" },
+          url: href ? `${base}/${locale}${href}` : base,
+        },
+      ],
+      ...(toClient
+        ? {
+            footnote: {
+              en: "Already paid? Tell us, and we will record it.",
+              id: "Sudah membayar? Kabari kami, nanti kami catat.",
+            },
+          }
+        : {}),
+    },
+    locale,
+    brand,
+  );
+}
+
 /** Notification mail: the event title, its details, and a link into the app in the same language. */
 export function notificationEmailMessage(
   type: string,
@@ -144,7 +289,10 @@ export function notificationEmailMessage(
   href: string | null,
   locale: Locale,
   brand: EmailBrand | null = null,
+  now: Date = new Date(),
 ): Rendered {
+  const invoice = invoiceReminderEmail(type, params, href, locale, brand, now);
+  if (invoice) return invoice;
   const title = EVENT_TITLES[type] ?? FALLBACK_TITLE;
   const sender = brand?.name ?? "Saqina Dev";
   const base = siteBase();

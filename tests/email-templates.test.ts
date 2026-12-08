@@ -151,3 +151,125 @@ describe("one language per email", () => {
     }
   });
 });
+
+describe("invoice reminder mail", () => {
+  const params = {
+    number: "INV-2026-006",
+    title: "Termin 5",
+    project: "INTECH LMS",
+    due: "2026-11-15",
+    amount: "IDR 1,500,000",
+  };
+  const NOW = new Date("2026-11-22T03:00:00Z");
+
+  it("tells the client in plain Indonesian, then lists the facts with labels", () => {
+    const m = notificationEmailMessage(
+      "reminder.invoice_overdue",
+      params,
+      "/portal/projects/intech/invoices/abc",
+      "id",
+      null,
+      NOW,
+    );
+    expect(m.subject).toBe("Saqina Dev: Reminder jatuh tempo pembayaran INV-2026-006");
+    expect(m.text).toContain(
+      'Anda memiliki tagihan berjalan "Termin 5" untuk project "INTECH LMS" yang telah melewati jatuh tempo pada 15 November 2026. Mohon segera lakukan pembayaran dan konfirmasi ke kami. Terima kasih.',
+    );
+    for (const row of [
+      "Invoice: INV-2026-006",
+      "Tagihan: Termin 5",
+      "Project: INTECH LMS",
+      "Jatuh tempo: 15 November 2026",
+      "Status: Terlambat 7 hari",
+      "Sisa tagihan: IDR 1,500,000",
+    ])
+      expect(m.text).toContain(row);
+    expect(m.html).toContain("Lihat invoice");
+    expect(m.html).toContain("/id/portal/projects/intech/invoices/abc");
+    expect(m.html + m.text).not.toContain("Pembaruan project");
+    expect(m.html + m.text).not.toContain("Open Saqina Dev");
+  });
+
+  it("words a due-soon mail as a request to pay before the date", () => {
+    const m = notificationEmailMessage(
+      "reminder.invoice_due",
+      params,
+      "/portal/projects/intech/invoices/abc",
+      "id",
+      null,
+      new Date("2026-11-12T03:00:00Z"),
+    );
+    expect(m.text).toContain("Reminder pembayaran");
+    expect(m.text).toContain("yang jatuh tempo pada 15 November 2026");
+    expect(m.text).toContain("Mohon lakukan pembayaran sebelum tanggal itu");
+    expect(m.text).toContain("Status: Jatuh tempo 3 hari lagi");
+  });
+
+  it("treats the button reminder by its date: overdue when the date has passed", () => {
+    const late = notificationEmailMessage(
+      "client.reminder.invoice",
+      params,
+      "/portal/projects/intech/invoices/abc",
+      "en",
+      null,
+      NOW,
+    );
+    expect(late.subject).toBe("Saqina Dev: Payment reminder: overdue INV-2026-006");
+    expect(late.text).toContain("passed its due date on 15 November 2026");
+    expect(late.text).toContain("Status: 7 days overdue");
+    const early = notificationEmailMessage(
+      "client.reminder.invoice",
+      params,
+      "/portal/projects/intech/invoices/abc",
+      "en",
+      null,
+      new Date("2026-11-14T03:00:00Z"),
+    );
+    expect(early.subject).toBe("Saqina Dev: Payment reminder INV-2026-006");
+    expect(early.text).toContain("Status: Due in 1 day");
+  });
+
+  it("words the team's copy about the client and links to billing", () => {
+    const m = notificationEmailMessage(
+      "reminder.invoice_overdue",
+      params,
+      "/project/intech/billing",
+      "en",
+      null,
+      NOW,
+    );
+    expect(m.text).toContain('The invoice "Termin 5" for the project "INTECH LMS"');
+    expect(m.text).not.toContain("You have an open invoice");
+    expect(m.html).toContain("Open billing");
+    expect(m.html).toContain("/en/project/intech/billing");
+  });
+
+  it("uses the agency name, escapes values and copes with missing facts and old rows", () => {
+    const m = notificationEmailMessage(
+      "client.reminder.invoice",
+      { number: "INV-1", project: "<b>x</b>", amount: "IDR 1", due: "" },
+      "/portal/projects/x/invoices/1",
+      "id",
+      { name: "Studio Biru", accent: null },
+      NOW,
+    );
+    expect(m.subject.startsWith("Studio Biru: ")).toBe(true);
+    expect(m.html).not.toContain("<b>x</b>");
+    expect(m.html).toContain("&lt;b&gt;x&lt;/b&gt;");
+    expect(m.text).not.toContain("Status:");
+    expect(m.text).toContain('tagihan berjalan "INV-1"');
+  });
+
+  it("never uses an em dash", () => {
+    for (const locale of ["en", "id"] as const)
+      for (const type of [
+        "reminder.invoice_due",
+        "reminder.invoice_overdue",
+        "client.reminder.invoice",
+      ])
+        for (const href of ["/portal/projects/x/invoices/1", "/project/x/billing"]) {
+          const m = notificationEmailMessage(type, params, href, locale, null, NOW);
+          expect(m.html + m.text + m.subject).not.toContain("—");
+        }
+  });
+});

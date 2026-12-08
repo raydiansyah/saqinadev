@@ -22,7 +22,7 @@ Setiap aturan dikirim ke tim, klien, atau keduanya. Klien hanya menerima penging
 
 ## Ke mana pengingat sampai
 
-Setiap pengingat muncul di notifikasi. Pengingat juga dikirim lewat email jika penyedia email sudah diatur. WhatsApp tidak dikirim oleh Saqina. Lihat "Ingatkan satu klien sekarang" di bawah untuk tautan WhatsApp.
+Setiap pengingat muncul di notifikasi. Email pengingat invoice berbunyi "Anda memiliki tagihan berjalan ... untuk project ... yang telah melewati jatuh tempo", lalu menampilkan nomor invoice, tagihan, project, tanggal jatuh tempo, keterlambatan dalam hari, dan sisa tagihan, dengan tombol ke invoice. Tim menerima fakta yang sama dengan kalimat yang ditujukan tentang klien. Pengingat juga dikirim lewat email jika penyedia email sudah diatur. WhatsApp tidak dikirim oleh Saqina. Lihat "Ingatkan satu klien sekarang" di bawah untuk tautan WhatsApp.
 
 ## Jalankan sekarang
 

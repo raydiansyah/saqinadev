@@ -22,7 +22,7 @@ Each rule goes to the team, the client or both. A client only receives reminders
 
 ## Where reminders arrive
 
-Every reminder appears in notifications. It also goes out by email when an email provider is set up. WhatsApp is not sent by Saqina. See "Remind one client now" below for the WhatsApp link.
+Every reminder appears in notifications. An invoice reminder email reads "You have an open invoice ... for the project ... that passed its due date" and then lists the invoice number, description, project, due date, how many days it is overdue and the amount due, with a button to the invoice. The team gets the same facts worded about the client. It also goes out by email when an email provider is set up. WhatsApp is not sent by Saqina. See "Remind one client now" below for the WhatsApp link.
 
 ## Run now
 

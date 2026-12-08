@@ -69,6 +69,7 @@ export async function sendClientReminder(actor: Actor, slug: string, raw: unknow
       if (!i) throw new AppError("NOT_FOUND");
       params = {
         number: i.number ?? "",
+        title: i.title,
         amount: formatMoney(i.total - i.amountPaid, i.currency),
         due: i.dueDate ?? "",
         project: project.name,

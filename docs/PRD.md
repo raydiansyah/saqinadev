@@ -113,7 +113,7 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 | R4 | Channels: in-app and email, with the invoice or receipt PDF attached to the mail that announces it | Built |
 | R5 | The team can run the job for its own organization and send a manual reminder for an open invoice or an unsigned agreement (a button on each), once per day | Built |
 | R6 | WhatsApp is manual, with no provider: on an open invoice the team presses a WhatsApp button that opens `wa.me` to the client's phone number with the reminder written (client, invoice, amount, due date, portal link, in the project's language). The person presses send; nothing is sent or stored by Saqina. Without a usable number the button says so | Built |
-| R7 | Each invoice has its own buttons: turn automatic reminders on or off (on by default, audited), send a reminder by email now (once an invoice has had one, the button shows how many were sent and asks to confirm before the 2nd, 3rd and later sends; still one per day), and WhatsApp. The rules (when, who) stay the organization's | Built |
+| R7 | Invoice reminder email is plain language (what is open, which project, when it was due) followed by a labelled table (invoice, description, project, due date, days overdue, amount due) and a button to the invoice; the title is "Payment reminder", never "Project update". Each invoice has its own buttons: turn automatic reminders on or off (on by default, audited), send a reminder by email now (once an invoice has had one, the button shows how many were sent and asks to confirm before the 2nd, 3rd and later sends; still one per day), and WhatsApp. The rules (when, who) stay the organization's | Built |
 
 ### 5.6 Client portal
 
