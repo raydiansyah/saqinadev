@@ -62,7 +62,7 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 | # | Requirement | Status |
 |---|---|---|
 | P1 | A project is a plain container: name, optional description, optional client. Created from a form, no interview | Built |
-| P2 | Clients with contact details, an optional phone number and portal invitations; an invitation works once, for the invited email, and can be revoked or expire | Built |
+| P2 | Clients with contact details, an optional phone number and portal invitations; an invitation works once, for the invited email, and can be revoked or expire. The platform owner can also edit a portal user's name and email (which signs them out), send a password reset and sign them out everywhere, each audited without the email | Built |
 | P3 | Archive, restore and delete a project (delete needs the typed name) | Built |
 | P4 | Project and client belong to an organization; people of another organization get NOT_FOUND | Built |
 
@@ -70,7 +70,7 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 
 | # | Requirement | Status |
 |---|---|---|
-| I1 | Payment terms (percent or fixed, with due dates) per project; an invoice drafted from a term takes its amount from the schedule. The first term is named "Down Payment" and the next ones "Installment 1", "Installment 2" ("Termin n" in Indonesian) until the name is typed over; once the down payment is set, choosing 3, 6, 12 or 24 months fills that many equal monthly installments from the rest, each editable | Built |
+| I1 | Payment terms (percent or fixed, with due dates) per project; an invoice drafted from a term takes its amount from the schedule. The billing page has Schedule, Invoices and History tabs; each invoice is a card (reminder and action buttons wrap on a phone). The first term is named "Down Payment" and the next ones "Installment 1", "Installment 2" ("Termin n" in Indonesian) until the name is typed over; once the down payment is set, choosing 3, 6, 12 or 24 months fills that many equal monthly installments from the rest, each editable | Built |
 | I2 | Custom invoices with free lines; a draft is internal until issued | Built |
 | I3 | Issuing assigns `INV-YEAR-NNN` per organization and year, atomically, once; a number is never reused | Built |
 | I4 | Payments are recorded by a person; overpaying is refused; a mistaken payment is voided with a reason and stays visible | Built |
@@ -124,6 +124,7 @@ generation, AI assistants and agents; project planning (requirements, tasks, PRD
 | C3 | "Needs your attention" lists agreements waiting for the client's signature and overdue invoices | Built |
 | C4 | A stranger asking for another project's data gets NOT_FOUND, never "forbidden" | Built |
 | C5 | A client guide in the portal, signed-in only | Built |
+| C6 | The client picks the portal language from a drop-down in Profile; the choice is also kept for the language of email | Built |
 
 ### 5.7 White label
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { signOutAction } from "@/app/[locale]/(app)/actions";
 import { PageHeading } from "@/components/app/states";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { LanguageSelect } from "@/components/portal/language-select";
 import { Button } from "@/components/ui/button";
 import { requireActorPage } from "@/lib/auth/server";
 import { portalClients } from "@/lib/portal/access";
@@ -57,11 +57,8 @@ export default async function PortalProfilePage() {
             </ul>
           )}
         </section>
-        <section aria-labelledby="language-heading">
-          <h2 id="language-heading" className="mb-1 font-medium">
-            {t("language")}
-          </h2>
-          <LanguageSwitcher />
+        <section>
+          <LanguageSelect />
         </section>
         <form action={signOutAction}>
           <input type="hidden" name="locale" value={locale} />

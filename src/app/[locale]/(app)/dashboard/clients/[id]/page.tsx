@@ -14,6 +14,7 @@ import { requireActorPage } from "@/lib/auth/server";
 import { getClientDetail } from "@/lib/clients/service";
 import { isAppError } from "@/lib/errors";
 import { canOrg } from "@/lib/organizations/service";
+import { isPlatformOwner } from "@/lib/platform/roles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("clients");
@@ -100,6 +101,7 @@ export default async function ClientDetailPage({
         <PortalUsers
           clientId={client.id}
           canManage={canManage}
+          canAccounts={canManage && (await isPlatformOwner(actor))}
           users={detail.portalUsers.map((u) => ({ ...u, since: u.since.toISOString() }))}
         />
         <Invitations clientId={client.id} canManage={canManage} invitations={invitations} />

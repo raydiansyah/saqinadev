@@ -141,6 +141,7 @@
       "clients": "Companies you represent",
       "clientsEmpty": "You are not linked to a company yet.",
       "language": "Language",
+      "languageHint": "The portal and the emails we send you use this language.",
       "signOut": "Sign out"
     },
     "footer": {

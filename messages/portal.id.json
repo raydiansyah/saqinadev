@@ -141,6 +141,7 @@
       "clients": "Perusahaan yang Anda wakili",
       "clientsEmpty": "Anda belum terhubung ke perusahaan mana pun.",
       "language": "Bahasa",
+      "languageHint": "Portal dan email yang kami kirim memakai bahasa ini.",
       "signOut": "Keluar"
     },
     "footer": {

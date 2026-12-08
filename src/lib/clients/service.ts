@@ -107,6 +107,7 @@ export async function getClientDetail(actor: Actor, clientId: string) {
         userId: users.id,
         name: users.name,
         email: users.email,
+        verified: users.emailVerified,
         since: clientUsers.createdAt,
       })
       .from(clientUsers)
