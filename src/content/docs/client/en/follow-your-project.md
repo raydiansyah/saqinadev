@@ -11,7 +11,7 @@ The client portal is where you follow the paperwork of a project: invoices, paym
 
 Sign in with the account you created from the invitation. The first page is the **Dashboard**.
 
-![The portal dashboard with the Needs your attention box listing an agreement to sign and an overdue invoice](/api/docs/assets/client/portal-01-dashboard.png)
+![The portal dashboard with the Needs your attention box listing an agreement to sign and an overdue invoice](/api/docs/assets/client/portal-01-dashboard.webp)
 
 - **Needs your attention** lists agreements waiting for your signature and invoices past their due date.
 - Each project card shows what is still unpaid.
@@ -25,11 +25,11 @@ Open a project and choose **Invoices**. You see every invoice your team issued, 
 
 The **Payments** tab lists the payments the team confirmed. Every payment has a receipt with its own number, such as `KWT-2026-001`.
 
-![The payments page with the amount paid, the amount outstanding and a receipt number for each payment](/api/docs/assets/client/portal-02-payments.png)
+![The payments page with the amount paid, the amount outstanding and a receipt number for each payment](/api/docs/assets/client/portal-02-payments.webp)
 
 Open a receipt to read it, with the amount in words and the invoice it pays. You can download it as a PDF. It also arrives by email when the payment is recorded.
 
-![A receipt showing the issuer, the amount in words, the invoice it pays, the date and the method](/api/docs/assets/client/portal-03-receipt.png)
+![A receipt showing the issuer, the amount in words, the invoice it pays, the date and the method](/api/docs/assets/client/portal-03-receipt.webp)
 
 If the team corrects a payment, its receipt disappears from your list.
 
@@ -37,11 +37,11 @@ If the team corrects a payment, its receipt disappears from your list.
 
 The **Documents** tab holds the documents the team shared with you, with their version and last update.
 
-![The list of documents the team shared, each with a version and update date](/api/docs/assets/client/portal-04-documents.png)
+![The list of documents the team shared, each with a version and update date](/api/docs/assets/client/portal-04-documents.webp)
 
 Open a document to read it, or download it as a PDF.
 
-![An open document with its title, version, update date and content](/api/docs/assets/client/portal-05-document.png)
+![An open document with its title, version, update date and content](/api/docs/assets/client/portal-05-document.webp)
 
 Only documents the team approved appear here. If a document changes after it was shared and needs approving again, it leaves the list until the team approves it.
 
@@ -49,13 +49,13 @@ Only documents the team approved appear here. If a document changes after it was
 
 The proposal, agreement, handover and maintenance agreement are signed by both sides. Under the document there is an **Approval and signatures** panel. You can **sign this document** when you agree, or **ask for changes** with a note about what should change.
 
-![The signing panel on the portal: the team has signed; the client gets Sign this document and Ask for changes](/api/docs/assets/client/portal-06-sign.png)
+![The signing panel on the portal: the team has signed; the client gets Sign this document and Ask for changes](/api/docs/assets/client/portal-06-sign.webp)
 
 - You can only sign a document the team approved and shared with you.
 - Once the team and you have both signed, the document is **issued**, gets a reference number, and can no longer be changed. The PDF then shows both signatures and their dates.
 - If you ask for changes, the document goes back to the team and existing signatures are removed. You read the updated document again before signing.
 
-![An issued document with reference number AGR-2026-001, signed by the team and the client](/api/docs/assets/client/portal-07-issued.png)
+![An issued document with reference number AGR-2026-001, signed by the team and the client](/api/docs/assets/client/portal-07-issued.webp)
 
 ## Maintenance and meeting notes
 

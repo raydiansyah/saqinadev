@@ -7,7 +7,7 @@ updated: 2026-12-08
 
 Pengingat berjalan sekali sehari dan tidak butuh tindakan setelah aturannya diatur. Buka **Pengingat** di dashboard.
 
-![Aturan pengingat dikelompokkan per jenis, masing-masing dengan sakelar aktif dan mati](/api/docs/assets/owner/reminders-01-rules.png)
+![Aturan pengingat dikelompokkan per jenis, masing-masing dengan sakelar aktif dan mati](/api/docs/assets/owner/reminders-01-rules.webp)
 
 ## Aturan
 

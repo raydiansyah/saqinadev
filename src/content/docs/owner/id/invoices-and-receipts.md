@@ -20,13 +20,13 @@ Invoice yang belum punya pembayaran bisa dibatalkan. Jika sudah ada pembayaran, 
 
 Buka invoice yang sudah terbit di **Tagihan** lalu tekan **Catat pembayaran**. Isi jumlah, tanggal, metode, dan referensi seperti nomor transfer bank. Jumlah tidak boleh melebihi sisa tagihan. Status invoice berubah sendiri menjadi dibayar sebagian atau lunas.
 
-![Riwayat transaksi dengan setiap pembayaran dan nomor kwitansinya](/api/docs/assets/owner/invoices-01-ledger.png)
+![Riwayat transaksi dengan setiap pembayaran dan nomor kwitansinya](/api/docs/assets/owner/invoices-01-ledger.webp)
 
 ## Kwitansi
 
 Mencatat pembayaran langsung menerbitkan kwitansinya, bernomor seperti `KWT-2026-001`. Kwitansi menyalin jumlah, tanggal, metode, dan referensi dari pembayaran, dan menulis jumlahnya dengan huruf. Klien mendapat pemberitahuan, menerima kwitansi sebagai PDF lewat email, dan menemukannya di **Pembayaran** pada portal.
 
-![Kwitansi dengan jumlah dalam huruf, invoice yang dibayar, dan penerbitnya](/api/docs/assets/owner/invoices-02-receipt.png)
+![Kwitansi dengan jumlah dalam huruf, invoice yang dibayar, dan penerbitnya](/api/docs/assets/owner/invoices-02-receipt.webp)
 
 Pakai **Cetak atau simpan sebagai PDF** atau **Unduh PDF** di halaman kwitansi atau invoice. Kertasnya putih, jadi logo putih atau sangat pucat dicetak di atas pelat gelap kecil agar tetap terlihat; logo gelap dicetak apa adanya.
 

@@ -45,7 +45,7 @@ describe("the user guide header", () => {
 });
 
 describe("the guides that ship with the product", () => {
-  const ASSET = /\/api\/docs\/assets\/(owner|client)\/([a-z0-9-]+\.png)/;
+  const ASSET = /\/api\/docs\/assets\/(owner|client)\/([a-z0-9-]+\.(?:png|webp))$/;
 
   it("has the same pages in every language, for each audience", () => {
     for (const audience of DOC_AUDIENCES) {
@@ -105,11 +105,14 @@ describe("the guides that ship with the product", () => {
 });
 
 describe("screenshot names", () => {
-  it("accepts a plain png name and nothing that could leave the folder", () => {
+  it("accepts PNG and WebP names without allowing path segments", () => {
     expect(docAssetFile("owner", "import-01-new-project.png")).toContain(
       path.join("assets", "owner"),
     );
-    for (const bad of ["../x.png", "a/b.png", "x.jpg", "X.png", "x.png/", "", ".png", "a..png"])
+    expect(docAssetFile("client", "portal-01-dashboard.webp")).toContain(
+      path.join("assets", "client", "portal-01-dashboard.webp"),
+    );
+    for (const bad of ["../x.webp", "a/b.png", "x.jpg", "X.png", "x.png/", "", ".png", "a..png"])
       expect(docAssetFile("owner", bad), bad).toBeNull();
   });
 });

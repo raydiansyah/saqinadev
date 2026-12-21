@@ -7,7 +7,7 @@ updated: 2026-12-08
 
 Orang yang bergabung ke portal klien tampil di **Pengguna portal** pada halaman klien (**Klien**, lalu pilih kliennya). Setiap owner atau admin bisa mencabut akses seseorang di sana. Pemilik platform bisa juga mengurus akun itu sendiri.
 
-![Seorang pengguna portal dengan tombol Ubah akun, Kirim reset password, Keluarkan dari semua perangkat, dan Cabut akses](/api/docs/assets/owner/accounts-01-portal-users.png)
+![Seorang pengguna portal dengan tombol Ubah akun, Kirim reset password, Keluarkan dari semua perangkat, dan Cabut akses](/api/docs/assets/owner/accounts-01-portal-users.webp)
 
 ## Yang bisa dilakukan pemilik platform
 

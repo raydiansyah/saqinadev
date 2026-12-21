@@ -11,7 +11,7 @@ Empat dokumen dibuat dari catatan project dan ditandatangani oleh **dua pihak**:
 
 Buka **Dokumen** di project, lalu pilih salah satu tombol di bagian **Buat dokumen bisnis**. Isinya disusun dari lingkup, jadwal, milestone, klien, dan nilai project. Bagian yang datanya belum ada ditandai `[PLACEHOLDER]` atau `[JANGKA WAKTU]` supaya Anda melengkapinya. Draf ini bukan nasihat hukum: minta peninjauan hukum sebelum ditandatangani.
 
-![Draf perjanjian dengan judul, para pihak, dan tab Pratinjau, Markdown, Ubah](/api/docs/assets/owner/business-01-draft.png)
+![Draf perjanjian dengan judul, para pihak, dan tab Pratinjau, Markdown, Ubah](/api/docs/assets/owner/business-01-draft.webp)
 
 ## Langkah 2. Edit
 
@@ -23,7 +23,7 @@ Mengubah teks **menghapus tanda tangan** yang sudah ada, dan dokumen kembali men
 
 Di bawah teks ada panel **Persetujuan dan tanda tangan** yang menunjukkan empat langkah: teks disetujui tim, tanda tangan tim, tanda tangan klien, dan terbit dengan nomor referensi. Tekan **Setujui** di bawah teks.
 
-![Panel Persetujuan dan tanda tangan sebelum disetujui: keempat langkah masih menunggu](/api/docs/assets/owner/business-02-panel.png)
+![Panel Persetujuan dan tanda tangan sebelum disetujui: keempat langkah masih menunggu](/api/docs/assets/owner/business-02-panel.webp)
 
 ## Langkah 4. Bagikan ke klien dan tanda tangani
 
@@ -32,11 +32,11 @@ Setelah disetujui, panel menampilkan dua tombol:
 - **Bagikan ke klien**: klien hanya bisa menandatangani apa yang bisa dibacanya, jadi bagikan dulu.
 - **Tanda tangani sebagai tim**: tanda tangan tim, dicatat dengan nama dan waktunya. Hanya owner atau admin project yang bisa menandatangani.
 
-![Panel setelah disetujui, dengan tombol Tanda tangani sebagai tim dan Bagikan ke klien](/api/docs/assets/owner/business-03-approved.png)
+![Panel setelah disetujui, dengan tombol Tanda tangani sebagai tim dan Bagikan ke klien](/api/docs/assets/owner/business-03-approved.webp)
 
 Setelah tim menandatangani, panel menampilkan siapa dan kapan, dan menunggu klien.
 
-![Tanda tangan tim tercatat, tanda tangan klien masih menunggu](/api/docs/assets/owner/business-04-team-signed.png)
+![Tanda tangan tim tercatat, tanda tangan klien masih menunggu](/api/docs/assets/owner/business-04-team-signed.webp)
 
 ## Langkah 5. Klien menandatangani, dokumen terbit
 
