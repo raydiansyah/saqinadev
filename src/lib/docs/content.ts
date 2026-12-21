@@ -19,8 +19,7 @@ const ROOT = path.join(process.cwd(), "src", "content", "docs");
 
 /** A page name is lowercase words and dashes: nothing that could point outside the folder. */
 export const DOC_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-/** A screenshot name: lowercase words, dashes and digits, always a .png. */
-export const DOC_ASSET = /^[a-z0-9]+(-[a-z0-9]+)*\.png$/;
+export const DOC_ASSET = /^[a-z0-9]+(-[a-z0-9]+)*\.(?:png|webp)$/;
 
 export interface DocMeta {
   slug: string;

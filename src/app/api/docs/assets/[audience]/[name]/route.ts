@@ -23,7 +23,7 @@ export async function GET(
     const bytes = await readFile(file);
     return new Response(new Uint8Array(bytes), {
       headers: {
-        "content-type": "image/png",
+        "content-type": name.endsWith(".webp") ? "image/webp" : "image/png",
         // Private: a shared cache must not hand it to someone who is not signed in.
         "cache-control": "private, max-age=3600",
         "x-content-type-options": "nosniff",

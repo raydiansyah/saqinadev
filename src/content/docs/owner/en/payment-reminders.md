@@ -7,7 +7,7 @@ updated: 2026-12-08
 
 Reminders run once a day and need nothing from you after the rules are set. Open **Reminders** in the dashboard.
 
-![The reminder rules grouped by kind, each with an on and off switch](/api/docs/assets/owner/reminders-01-rules.png)
+![The reminder rules grouped by kind, each with an on and off switch](/api/docs/assets/owner/reminders-01-rules.webp)
 
 ## Rules
 

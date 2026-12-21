@@ -11,7 +11,7 @@ Portal klien adalah tempat Anda memantau berkas sebuah proyek: invoice, pembayar
 
 Masuk dengan akun yang Anda buat dari undangan. Halaman pertama adalah **Dashboard**.
 
-![Dashboard portal dengan kotak Perlu perhatian Anda yang memuat perjanjian untuk ditandatangani dan invoice terlambat](/api/docs/assets/client/portal-01-dashboard.png)
+![Dashboard portal dengan kotak Perlu perhatian Anda yang memuat perjanjian untuk ditandatangani dan invoice terlambat](/api/docs/assets/client/portal-01-dashboard.webp)
 
 - **Perlu perhatian Anda** memuat perjanjian yang menunggu tanda tangan dan invoice yang melewati jatuh tempo.
 - Setiap kartu proyek menunjukkan jumlah yang masih belum dibayar.
@@ -25,11 +25,11 @@ Buka proyek lalu pilih **Invoice**. Anda melihat semua invoice yang diterbitkan 
 
 Tab **Pembayaran** memuat pembayaran yang dikonfirmasi tim. Setiap pembayaran punya kwitansi dengan nomornya sendiri, misalnya `KWT-2026-001`.
 
-![Halaman pembayaran dengan jumlah terbayar, jumlah belum dibayar, dan nomor kwitansi untuk setiap pembayaran](/api/docs/assets/client/portal-02-payments.png)
+![Halaman pembayaran dengan jumlah terbayar, jumlah belum dibayar, dan nomor kwitansi untuk setiap pembayaran](/api/docs/assets/client/portal-02-payments.webp)
 
 Buka kwitansi untuk membacanya, lengkap dengan jumlah dalam huruf dan invoice yang dibayar. Anda bisa mengunduhnya sebagai PDF. Kwitansi juga dikirim lewat email saat pembayaran dicatat.
 
-![Kwitansi dengan penerbit, jumlah dalam huruf, invoice yang dibayar, tanggal, dan metode](/api/docs/assets/client/portal-03-receipt.png)
+![Kwitansi dengan penerbit, jumlah dalam huruf, invoice yang dibayar, tanggal, dan metode](/api/docs/assets/client/portal-03-receipt.webp)
 
 Jika tim mengoreksi sebuah pembayaran, kwitansinya hilang dari daftar Anda.
 
@@ -37,11 +37,11 @@ Jika tim mengoreksi sebuah pembayaran, kwitansinya hilang dari daftar Anda.
 
 Tab **Dokumen** memuat dokumen yang dibagikan tim kepada Anda, dengan versi dan tanggal pembaruannya.
 
-![Daftar dokumen yang dibagikan tim, masing-masing dengan versi dan tanggal pembaruan](/api/docs/assets/client/portal-04-documents.png)
+![Daftar dokumen yang dibagikan tim, masing-masing dengan versi dan tanggal pembaruan](/api/docs/assets/client/portal-04-documents.webp)
 
 Buka dokumen untuk membacanya, atau unduh sebagai PDF.
 
-![Dokumen yang terbuka dengan judul, versi, tanggal pembaruan, dan isinya](/api/docs/assets/client/portal-05-document.png)
+![Dokumen yang terbuka dengan judul, versi, tanggal pembaruan, dan isinya](/api/docs/assets/client/portal-05-document.webp)
 
 Hanya dokumen yang disetujui tim yang muncul di sini. Jika dokumen berubah setelah dibagikan dan perlu disetujui lagi, ia keluar dari daftar sampai tim menyetujuinya.
 
@@ -49,13 +49,13 @@ Hanya dokumen yang disetujui tim yang muncul di sini. Jika dokumen berubah setel
 
 Proposal, perjanjian, serah terima, dan perjanjian pemeliharaan ditandatangani kedua pihak. Di bawah dokumen ada panel **Persetujuan dan tanda tangan**. Anda bisa **menandatangani dokumen** jika setuju, atau **meminta perubahan** dengan catatan tentang apa yang perlu diubah.
 
-![Panel tanda tangan di portal: tim sudah menandatangani; klien mendapat tombol Tanda tangani dokumen dan Minta perubahan](/api/docs/assets/client/portal-06-sign.png)
+![Panel tanda tangan di portal: tim sudah menandatangani; klien mendapat tombol Tanda tangani dokumen dan Minta perubahan](/api/docs/assets/client/portal-06-sign.webp)
 
 - Anda hanya bisa menandatangani dokumen yang sudah disetujui dan dibagikan tim.
 - Setelah tim dan Anda sama-sama menandatangani, dokumen **terbit**, mendapat nomor referensi, dan tidak bisa diubah lagi. PDF-nya lalu memuat kedua tanda tangan beserta tanggalnya.
 - Jika Anda meminta perubahan, dokumen kembali ke tim dan tanda tangan yang ada dihapus. Anda membaca dokumen yang sudah diperbarui sebelum menandatangani.
 
-![Dokumen terbit dengan nomor referensi AGR-2026-001, ditandatangani tim dan klien](/api/docs/assets/client/portal-07-issued.png)
+![Dokumen terbit dengan nomor referensi AGR-2026-001, ditandatangani tim dan klien](/api/docs/assets/client/portal-07-issued.webp)
 
 ## Pemeliharaan dan catatan rapat
 

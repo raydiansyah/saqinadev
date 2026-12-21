@@ -20,13 +20,13 @@ You can cancel an invoice that has no payments. Void the payments first if it ha
 
 Open an issued invoice in **Billing** and press **Record payment**. Enter the amount, the date, the method and a reference such as a bank transfer number. You cannot record more than the balance. The invoice moves to partly paid or paid by itself.
 
-![The transaction history with each payment and its receipt number](/api/docs/assets/owner/invoices-01-ledger.png)
+![The transaction history with each payment and its receipt number](/api/docs/assets/owner/invoices-01-ledger.webp)
 
 ## The receipt
 
 Recording a payment issues its receipt in the same step, numbered like `KWT-2026-001`. The receipt copies the amount, date, method and reference from the payment and writes the amount in words. The client is notified, gets the receipt as a PDF in the email, and finds it under **Payments** on the portal.
 
-![A receipt with the amount in words, the invoice it pays and the issuer](/api/docs/assets/owner/invoices-02-receipt.png)
+![A receipt with the amount in words, the invoice it pays and the issuer](/api/docs/assets/owner/invoices-02-receipt.webp)
 
 Use **Print or save as PDF** or **Download PDF** on the receipt or invoice page. The paper is white, so a white or very pale logo is printed on a small dark plate to stay visible; a dark logo is printed as it is.
 

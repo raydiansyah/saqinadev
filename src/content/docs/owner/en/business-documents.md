@@ -11,7 +11,7 @@ Four documents are drafted from the project records and signed by **two parties*
 
 Open **Documents** in the project and choose one of the buttons under **Create business document**. The text is drafted from the client, payment terms, maintenance plan and value of the project. Scope and milestones are not stored in the project, so write them into the draft. Parts without data are marked `[PLACEHOLDER]` or `[TERM]` so you complete them. A draft is not legal advice: have it reviewed before it is signed.
 
-![A draft agreement with its title, parties and the Preview, Markdown and Edit tabs](/api/docs/assets/owner/business-01-draft.png)
+![A draft agreement with its title, parties and the Preview, Markdown and Edit tabs](/api/docs/assets/owner/business-01-draft.webp)
 
 ## Step 2. Edit
 
@@ -23,7 +23,7 @@ Changing the text **removes any signatures** and the document goes back to waiti
 
 Under the text there is a panel, **Approval and signatures**, with four steps: text approved by the team, team signature, client signature, and issued with a reference number. Press **Approve** under the text.
 
-![The Approval and signatures panel before approval: all four steps are waiting](/api/docs/assets/owner/business-02-panel.png)
+![The Approval and signatures panel before approval: all four steps are waiting](/api/docs/assets/owner/business-02-panel.webp)
 
 ## Step 4. Share with the client and sign
 
@@ -32,11 +32,11 @@ Once approved, the panel offers two buttons:
 - **Share with the client**: the client can only sign what they can read, so share first.
 - **Sign as the team**: the team's signature, recorded with the name and the time. Only a project owner or admin can sign.
 
-![The panel after approval, with the Sign as the team and Share with the client buttons](/api/docs/assets/owner/business-03-approved.png)
+![The panel after approval, with the Sign as the team and Share with the client buttons](/api/docs/assets/owner/business-03-approved.webp)
 
 After the team signs, the panel shows who and when, and waits for the client.
 
-![The team signature is recorded; the client signature is still waiting](/api/docs/assets/owner/business-04-team-signed.png)
+![The team signature is recorded; the client signature is still waiting](/api/docs/assets/owner/business-04-team-signed.webp)
 
 ## Step 5. The client signs, the document is issued
 

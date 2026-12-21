@@ -7,7 +7,7 @@ updated: 2026-12-08
 
 People who joined a client's portal appear under **Portal users** on the client's page (**Clients**, then the client). Any owner or admin can remove someone's access there. The platform owner can also look after the account itself.
 
-![A portal user with the buttons Edit account, Send password reset, Sign out everywhere and Remove access](/api/docs/assets/owner/accounts-01-portal-users.png)
+![A portal user with the buttons Edit account, Send password reset, Sign out everywhere and Remove access](/api/docs/assets/owner/accounts-01-portal-users.webp)
 
 ## What the platform owner can do
 
